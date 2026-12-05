@@ -1,0 +1,1474 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Pp}{\mathbb P}
+\setlength{\emergencystretch}{2.5em}
+
+
+\begin{document}
+
+% Notation used only in this paper.
+\newcommand{\E}{\mathbb E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\Bad}{\mathrm{Bad}}
+\newcommand{\Emb}{\mathrm{Emb}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+
+\title[Asymptotically linear preferential attachment]{The local limit of preferential attachment graphs with fixed
+out-degree and an asymptotically linear attachment function}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 2026}
+\subjclass[2020]{05C80, 60C05, 60F15}
+\keywords{preferential attachment, nonlinear attachment function, local weak convergence, stochastic approximation,
+renewal equation, pure birth process}
+
+\begin{abstract}
+Each new vertex of a growing random graph sends $m$ edges to older vertices, chosen with probability proportional
+to $f$ of their in-degree, where $f>0$ and $f(k)/k\to a\in[0,\infty)$. Put
+$M(d)=\sum_{k\ge1}\prod_{j<k}mf(j)/(d+mf(j))$. We prove that the total weight per vertex converges almost surely to
+$c_f$, the root of $M(c_f)=m$ if $M(ma)>m$ and $ma$ otherwise, and that the in-degree distribution converges to an
+explicit law. If $M(ma)\ge m$, the graphs converge locally almost surely to a random tree whose ball probabilities
+are determined by a finite recursion for the frequencies of degree-labelled patterns. If $M(ma)<m$, at least a
+fraction $1-M(ma)/m$ of the vertices have arbitrarily large balls of radius two, so there is no locally finite
+limit. For $m=2$, three attachment functions that differ only at $0$ realise the three cases $M(ma)<m$, $=m$, $>m$. This extends our earlier result for $f(k)/k\to0$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The model}\label{sec:model}
+
+Fix an integer $m\ge1$ and a function $f:\{0,1,2,\dots\}\to(0,\infty)$ such that the limit
+\begin{equation}\label{eq:a}
+a=\lim_{k\to\infty}\frac{f(k)}{k}\in[0,\infty)
+\end{equation}
+exists. The graph $G_1$ consists of the vertex $1$ and no edge. Given $G_n$, whose vertex set is
+$[n]=\{1,\dots,n\}$, the graph $G_{n+1}$ is obtained by adding the vertex $n+1$ and $m$ directed edges, or arcs,
+from $n+1$ to vertices of $[n]$. The endpoints are chosen one after another. Each endpoint is $i\in[n]$ with
+probability proportional to $f$ of the in-degree of $i$, under one of two conventions:
+\begin{itemize}
+\item[\textup{(U)}] the in-degrees are updated after every edge, so that they include the edges already sent by
+$n+1$;
+\item[\textup{(F)}] the in-degrees are those of $G_n$, so that the $m$ endpoints are independent given $G_n$.
+\end{itemize}
+Convention (U) is the one of our earlier paper~\cite{Sh}. Multiple edges may occur, and there are no loops. We write
+$D_i(n)$ for the in-degree of $i$ in $G_n$,
+\[
+S_n=\sum_{i\le n}f(D_i(n)),\qquad N_k(n)=\#\{i\le n:\ D_i(n)=k\},\qquad y_n=\bigl(N_k(n)/n\bigr)_{k\ge0}.
+\]
+These are the notations of~\cite{Sh}. Every vertex other than $1$ has out-degree $m$, and $\sum_iD_i(n)=m(n-1)$.
+Rules that depend on the total degree instead of the in-degree reduce to this setting (Remark~\ref{rem:total}).
+
+For a rooted directed multigraph $(G,u)$ and $r\ge0$, let $B_r(G,u)$ be the subgraph induced by the vertices at
+distance at most $r$ from $u$, where the distance ignores the orientation of the arcs; $B_r(G,u)$ is rooted at $u$
+and keeps the orientations and multiplicities of the arcs. We write $\cong$ for isomorphism of rooted directed
+multigraphs and $|B_r(G,u)|$ for the number of vertices of the ball. The graphs $G_n$ \emph{converge locally almost surely} to a random rooted graph $(\mathcal T,o)$ if, almost surely, for every
+$r\ge0$ and every finite rooted directed multigraph $(\Gamma,\rho)$,
+\begin{equation}\label{eq:localconv}
+\frac1n\#\bigl\{u\in[n]:\ B_r(G_n,u)\cong(\Gamma,\rho)\bigr\}\longrightarrow\Pp\bigl(B_r(\mathcal T,o)\cong
+(\Gamma,\rho)\bigr).
+\end{equation}
+If the frequencies converge in probability, the graphs \emph{converge locally in probability}; this is the notion
+of~\cite{Sh}.
+Local convergence was introduced by Benjamini and Schramm~\cite{BS} and, in a different context, independently by
+Aldous and Steele~\cite{AS}; see~\cite[Chapter~2]{vdH2} for an overview and~\cite{GvdHL} for directed graphs.
+
+\subsection{What was known}\label{sec:known}
+
+When $f(k)=k+\beta$ is affine, the model is a version of the preferential attachment model of Barab\'asi and
+Albert~\cite{BA}; for the model of~\cite{BA} the degree sequence was derived rigorously by Bollob\'as, Riordan,
+Spencer and Tusn\'ady~\cite{BRST}. Berger, Borgs, Chayes and Saberi~\cite{BBCS} take $m\ge2$ and let each edge of a
+new vertex attach uniformly with probability $\alpha\in[0,1)$ and proportionally to the degree otherwise, which,
+in the sequential version, amounts to attachment probabilities proportional to the degree plus $2mu$, $u=\alpha/(1-\alpha)$~\cite[(6)]{BBCS};
+they consider three ways of attaching the $m$ edges of a new vertex. They represent the sequential version as a P\'olya urn graph~\cite[Theorem~2.1]{BBCS}, prove that for all
+three versions the expected frequencies of the balls converge to the ball probabilities of the P\'olya point
+tree~\cite[Definition~2.1 and Theorem~2.2]{BBCS}, and show that degree-labelled
+subgraph counts converge in probability~\cite[Lemma~5.4]{BBCS}. Garavaglia, Hazra, van der Hofstad and
+Ray~\cite{GHHR} allow i.i.d.\ out-degrees with a finite $p$-th moment for some $p>1$ and every additive constant
+$\delta$ larger than minus the smallest value in the support of the out-degree, including negative $\delta$, and
+prove vertex-marked local convergence in probability, with the ages of the vertices as marks, for their
+models~(A), (B), (D) and~(E)~\cite[Theorem~1.5]{GHHR}; models~(A) and~(B) allow self-loops. Lo~\cite{Lo} proved a
+related result for trees with additive fitness. For $m=1$ the graph is a tree. Rudas, T\'oth and
+Valk\'o~\cite{RTV} embed it in continuous time as a general branching process, with a weight function of the
+number of children, which is our in-degree. Their condition~(M) requires that
+$\sum_{k\ge1}\prod_{j<k}f(j)/(\lambda+f(j))$ tend to a limit larger than $1$ as $\lambda$ decreases to the infimum
+of the $\lambda$ at which the series converges; it ensures that the process does not explode and has a Malthusian
+parameter. Under~(M) they prove the almost sure convergence of the degree distribution and of the frequencies of
+the subtrees below a random vertex and below its ancestors~\cite[Theorem~2]{RTV}, which describe the tree seen
+from a random vertex~\cite[Remark~3 after Theorem~2]{RTV}.
+Dereich and M\"orters~\cite{DM1,DM2} treat concave $f$ with $f(k+1)-f(k)<1$ in a model in which the new vertex
+$n+1$ connects independently to each $v\in[n]$ with probability $f(D_v(n))/n$, so that the out-degrees are
+random. Garavaglia and van der Hofstad~\cite{GvdH} introduced collapsed branching processes, directed networks
+obtained by collapsing families of a fixed number of individuals in a continuous-time branching process, and
+determined their limiting degree distribution. Banerjee, Deka and Olvera-Cravioto~\cite{BDO} allow random family
+sizes and obtain local weak limits in probability of the in-components; the limit is a related branching process stopped at an
+independent exponential time, and directed preferential and uniform attachment models are special cases. In these
+models a new individual chooses an existing individual with probability proportional to $f$ of the degree of the
+latter, so a vertex is chosen with probability proportional to the sum of $f$ over its
+individuals~\cite[Sections~1--2]{BDO}. For families of at least two individuals this is a function of the in-degree of
+the vertex only when $f$ is affine. For the tree $m=1$ and $f(k)=(k+1)^{\gamma'}$ the degree distribution goes back to
+Krapivsky, Redner and Leyvraz~\cite{KRL} and Krapivsky and Redner~\cite{KR}; Choi, Sethuraman and
+Venkataramani~\cite{CSV} proved a law of large numbers for the degree counts when $f(k)/k\to0$ in a model that adds
+one edge per step; and~\cite[Chapter~5]{vdH2} treats extensions of the affine case, including
+random out-degrees.
+
+Open Problem~24 of Aletti et al.~\cite[Open Problem~24]{Aletti}, in Section~8, which is contributed by
+Maria Deijfen and Remco van der Hofstad, follows up the model of Dereich and M\"orters, which allows fairly general attachment functions
+$f$. It concerns the local limits of preferential attachment models with such $f$ but with a fixed number of
+out-edges per vertex, which have not been considered beyond the tree case $m=1$~\cite{RTV}; as its title says, the
+problem lies beyond the affine case. It notes that for graphs the continuous-time embedding of the tree case does not
+directly extend, and that the P\'olya urn representations of the affine case are no longer available.
+
+Our earlier paper~\cite{Sh} treated this problem for the sublinear class. It assumes $m\ge2$, convention (U),
+$\inf_kf(k)>0$, $\sup_k|f(k+1)-f(k)|<\infty$ and $f(k)/k\to0$. Under these assumptions it proves that $S_n/n$
+converges almost surely to the root $c_f$ of the equation $M(c_f)=m$ below, that $y_n$ converges almost surely in
+$\ell^1$ to the law $p(c_f)$ in~\eqref{eq:pk} below, and that $G_n$ converges locally in probability to an infinite
+random tree whose ball probabilities are explicit integrals over the ages of its vertices~\cite[Theorem~1]{Sh}. It
+states that attachment functions with $f(k)/k\to a\in(0,\infty)$, affine or not, functions with unbounded
+increments, functions with $\inf f=0$, and convention (F) are not covered.
+
+\subsection{The results}\label{sec:results}
+
+For $d\ge0$ put, as in~\cite[Section~3]{Sh},
+\begin{equation}\label{eq:Rk}
+R_k(d)=\prod_{j=0}^{k-1}\frac{mf(j)}{d+mf(j)}\quad(k\ge0),\qquad M(d)=\sum_{k\ge1}R_k(d)\in(0,\infty],
+\end{equation}
+so that $R_0=1$ and $M(0)=\infty$, and for $d>0$ with $M(d)<\infty$ let $p(d)=(p_k(d))_{k\ge0}$ be given by
+\begin{equation}\label{eq:pk}
+p_k(d)=R_k(d)-R_{k+1}(d)=\frac{d}{d+mf(k)}\prod_{j=0}^{k-1}\frac{mf(j)}{d+mf(j)} .
+\end{equation}
+By Lemma~\ref{lem:M} below, $M$ is infinite on $(0,ma)$, and finite, continuous and strictly decreasing on
+$(ma,\infty)$, with limit $M(ma)\in(0,\infty]$ at $ma$ and limit $0$ at infinity. The quantity $M(ma)$ is the sum of
+the series~\eqref{eq:Rk} at $d=ma$; it is infinite when $a=0$. We define
+\begin{equation}\label{eq:cf}
+c_f=\begin{cases}\text{the unique }d\ge ma\text{ with }M(d)=m, & \text{if }M(ma)\ge m,\\
+ma, & \text{if }M(ma)<m.\end{cases}
+\end{equation}
+In both cases $c_f>0$, $M(c_f)=\min\{m,M(ma)\}<\infty$, and $p(c_f)$ is a probability vector with mean $M(c_f)$
+(Lemma~\ref{lem:M}). For $a=0$ this is the constant $c_f$ of~\cite{Sh}. The vector $p(c_f)$ is the law of $Z_{\mathsf e}$,
+where $Z$ is the pure birth process started at $0$ that jumps from $k$ to $k+1$ at rate $f(k)$, and $\mathsf e$ is an
+independent exponential time with mean $m/c_f$ (Lemma~\ref{lem:birth}).
+
+\begin{theorem}\label{thm:degrees}
+Assume~\eqref{eq:a} and either convention. Almost surely:
+\begin{enumerate}
+\item $S_n/n\to c_f$;
+\item $y_n\to p(c_f)$ in $\ell^1$;
+\item for every $K\ge0$,
+\[
+\frac1n\sum_{i\le n}D_i(n)\ind\{D_i(n)>K\}\longrightarrow m-\sum_{k\le K}kp_k(c_f),
+\]
+and the right-hand side decreases to $(m-M(ma))^+$ as $K\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+In words, the in-degree of a typical vertex is asymptotically that of the birth process $Z$ run for an exponential
+time, and the comparison of $M(ma)$ with $m$ decides whether this accounts for all edges. If $M(ma)<m$, a fraction
+$1-M(ma)/m$ of the edges ends, in the limit, at vertices whose in-degrees exceed every fixed bound, although these
+vertices form a vanishing fraction of all vertices.
+
+To state the local limit we need degree-labelled patterns; they are defined in Section~\ref{sec:patterns}, and their
+limiting frequencies $c(T,k)$ are determined by the recursion~\eqref{eq:rec} of Proposition~\ref{prop:patterns}. A
+finite rooted directed tree $(T,\rho)$ is \emph{admissible of radius $r$} if it has no multiple or antiparallel arcs,
+every vertex is at distance at most $r$ from $\rho$, and every vertex at distance less than $r$ has out-degree $m$.
+Let $\partial T$ be the set of vertices at distance exactly $r$ from $\rho$, and let $\mathcal K(T)$ be the set of
+labellings $k:V(T)\to\{0,1,\dots\}$ with $k_u=\deg^-_T(u)$ for $u\notin\partial T$ and $k_u\ge\deg^-_T(u)$ for
+$u\in\partial T$, where $\deg^-_T$ is the in-degree in $T$. Let $\Aut(T,\rho)$ be the group of root-preserving
+automorphisms of $T$.
+
+\begin{theorem}\label{thm:local}
+Assume~\eqref{eq:a} and either convention.
+\begin{enumerate}
+\item If $M(ma)\ge m$, then $G_n$ converges locally almost surely to a random rooted directed tree
+$(\mathcal T_f,o)$. This tree is infinite and has no multiple edges, every vertex has out-degree $m$, the in-degree
+of the root has law $p(c_f)$, and for every admissible tree $(T,\rho)$ of radius $r$,
+\begin{equation}\label{eq:ball}
+\Pp\bigl(B_r(\mathcal T_f,o)\cong(T,\rho)\bigr)=\frac1{|\Aut(T,\rho)|}\sum_{k\in\mathcal K(T)}c(T,k);
+\end{equation}
+balls that are not admissible trees have probability $0$.
+\item If $M(ma)<m$, then almost surely, for every $L<\infty$,
+\begin{equation}\label{eq:nontight}
+\liminf_{n\to\infty}\frac1n\#\bigl\{u\in[n]:\ |B_2(G_n,u)|>L\bigr\}\ \ge\ 1-\frac{M(ma)}m .
+\end{equation}
+In particular $G_n$ has no locally finite local limit, almost surely or in probability.
+\end{enumerate}
+\end{theorem}
+
+Thus, when $M(ma)\ge m$, the neighbourhood of a uniformly chosen vertex looks, for large $n$, like a
+random tree in which every vertex points to $m$ older vertices, and the probabilities of its finite pieces are
+determined by a finite recursion. When $M(ma)<m$, a positive fraction of the vertices sends an edge to a vertex of
+huge in-degree, so their neighbourhoods of radius two are huge.
+
+The criterion is easy to check in the usual cases. If $a=0$, then $M(ma)=M(0)=\infty$. If $a>0$ and
+\begin{equation}\label{eq:suff}
+\sum_{k\ge1}\frac{(ak-f(k))^+}{k^2}<\infty,
+\end{equation}
+for instance if $f(k)\ge ak-b$ for some $b$ and all large $k$, then $M(ma)=\infty$ (Corollary~\ref{cor:suff}). So
+every positive sublinear $f$, every eventually affine $f$ with positive slope, and every $f$ with $f(k)/k\to a>0$
+and $f(k)-ak$ bounded below falls in case~(1) with $M(c_f)=m$. The case $M(ma)<\infty$ requires the series
+in~\eqref{eq:suff} to diverge, so $f(k)$ must fall below $ak$ by much more than a constant. Proposition~\ref{prop:examples} gives, for $m=2$, three such functions that
+differ only at $0$ and have $M(ma)=1,2,3$; changing only how attractive a vertex without incoming edges is decides
+whether the limit is locally finite.
+
+\subsection{What is new, and the idea of the proof}\label{sec:idea}
+
+Compared with~\cite{Sh}, the new points are the following. The attachment function may have a linear asymptote
+$a>0$; no bound on the increments of $f$ is assumed; when $a=0$, $\inf_kf(k)=0$ is allowed (when $a>0$ the
+positivity of $f$ forces $\inf_kf(k)>0$); and both conventions (U) and (F) are covered, as well as rules that depend
+on the total degree (Remark~\ref{rem:total}). The case $m=1$ is included; there the conventions (U) and (F)
+coincide. For $m=1$ the series in condition~(M) of~\cite{RTV} is $M(\lambda)$, the infimum of the $\lambda$ at
+which it converges is $a$, and $M(\lambda)\uparrow M(a)$ as $\lambda\downarrow a$ (Lemma~\ref{lem:M}); so~(M) is
+the condition $M(a)>1$, and the Malthusian parameter of~\cite{RTV}, the root of $M(\lambda)=1$, is $c_f$. Hence for
+$m=1$ and $M(a)>1$ the degree law is~\cite[Theorem~2(a)]{RTV}, and the local limit is described
+by~\cite[Theorem~2(c)]{RTV}; the cases $M(a)=1$ and $M(a)<1$ are outside~(M). For $a=0$ the constant $c_f$ and the law $p(c_f)$ are those
+of~\cite{Sh}. The answer has a new feature, the criterion $M(ma)\ge m$: Theorem~\ref{thm:degrees} holds in
+all cases, but a locally finite local limit exists if and only if $M(ma)\ge m$. Finally, the local convergence is almost sure (for $m=1$ this is already in~\cite{RTV}).
+For the sublinear class of~\cite{Sh} the tree $\mathcal T_f$ is the tree of~\cite{Sh} (Remark~\ref{rem:sub}), and
+for affine $f$ it is the P\'olya point tree of~\cite{BBCS,GHHR} (Remark~\ref{rem:affine}).
+For other $f$ with $a>0$, however, we identify $\mathcal T_f$ only through the pattern frequencies: each ball probability is a sum
+over boundary labels of pattern frequencies, which are defined by the recursion~\eqref{eq:rec}. We do not give an
+explicit construction of $\mathcal T_f$, such as the description by ages of~\cite[Remark~2]{Sh} for $a=0$, and leave
+it open. For the pattern consisting of one arc, Proposition~\ref{prop:arc} gives such a description: the tail has an
+exponential age, the head is chosen size-biased at the birth of the tail, and afterwards the two in-degrees grow
+independently.
+
+The proof has three steps. First, the empirical in-degree distribution $y_n$ is a stochastic approximation: its
+expected increment is $1/(n+1)$ times a function of $y_n$ and of $S_n/n$, up to errors that vanish. The difficulty
+is that $S_n/n$ is not a continuous function of $y_n$ in the topology in which $y_n$ is compact. Vertices of very
+large in-degree may be few, yet carry a positive fraction of the edges, and when $a>0$ they carry weight at rate
+$a$ per edge. We keep track of this missing first moment explicitly: along limits, $S_n/n$ is
+$s(x)=\sum_kf(k)x_k+a(m-\sum_kkx_k)$. Second, every limit of time translates of $y_n$ is an entire solution of an
+infinite system of differential equations. The random time change of~\cite{Sh} turns the system into a linear one (\cite{Sh} notes that the time change
+also appears in~\cite{CSV}), in which new vertices arrive at a rate proportional to the total weight and every vertex then grows as the birth process $Z$.
+The total weight satisfies a renewal equation on the whole line, and the missing first moment grows exactly like
+$e^{at}$ and enters the equation as a forcing term. A comparison of the largest and the smallest possible growth
+rates, over the compact set of all entire solutions, shows that every entire solution is the fixed point $p(c_f)$.
+Third, the number of copies of every degree-labelled pattern, divided by $n$, is again a stochastic approximation,
+this time a scalar one. Its limit is given by a recursion in the size of the pattern. Patterns with a cycle have
+frequency zero. When $M(ma)\ge m$ the in-degrees are uniformly integrable, which makes the balls tight, and the ball
+probabilities follow from the pattern frequencies. When $M(ma)<m$ uniform integrability fails, and this failure
+gives~\eqref{eq:nontight} directly.
+
+The two cases differ in the proof as follows. In~\cite{Sh} the degree vector is a stochastic approximation in
+$\ell^1$, with the weight $s(y)=\sum_kf(k)y_k$ continuous on the relevant compact set of probability vectors, and the limit is identified by solving the linear equation
+forward in time and applying the key renewal theorem uniformly over initial conditions. With $a>0$ the weight is
+continuous only on a compact set of vectors in the product topology, and only after the missing first moment is
+added, the renewal equation acquires the forcing term $a\Delta(0)e^{at}$, and its tilted kernel may have infinite
+mean, as in the boundary case $M(ma)=m$. We therefore identify entire solutions instead of solving forward.
+In~\cite{Sh} the local limit comes from an exact change of measure for forced choices and a second-moment estimate,
+and gives explicit age integrals; here it comes from the pattern recursion, which gives almost sure convergence.
+The a priori bounds of~\cite{Sh}, which use the bounded increments, are replaced by deterministic bounds on $S_n$
+and by the fact that $f(h+j)-f(h)=o(n)$ uniformly in $h\le mn$ and $j\le m$, which follows from~\eqref{eq:a}.
+
+\subsection{Organisation}
+
+Section~\ref{sec:prelim} collects a priori bounds, an estimate for one birth, the birth process $Z$ and the function
+$M$. Section~\ref{sec:degrees} proves Theorem~\ref{thm:degrees}. Section~\ref{sec:patterns} proves the pattern
+recursion, and Section~\ref{sec:balls} proves Theorem~\ref{thm:local}. Section~\ref{sec:examples} contains the
+examples, and Section~\ref{sec:sim} compares the limits with simulations. The symbols are listed in
+Appendix~\ref{app:symbols}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout, $\cF_n$ is the $\sigma$-field generated by $G_1,\dots,G_n$, and $f^*(K)=\max_{k\le K}f(k)$. Put
+\[
+C_f=\sup_{k\ge0}\frac{f(k)}{k+1}<\infty,\qquad \sigma_-=\frac34\min_{k\le4m}f(k)>0,\qquad \sigma_+=C_f(1+m)+am,
+\]
+and
+\[
+\kappa_n=\frac1n\max\bigl\{|f(h+j)-f(h)|:\ 0\le h\le mn,\ 0\le j\le m\bigr\}.
+\]
+
+\begin{lemma}\label{lem:apriori}
+\textup{(i)} $\sigma_-n\le S_n\le\sigma_+n$ for every $n\ge1$. \textup{(ii)} $\kappa_n\to0$.
+\end{lemma}
+
+\begin{proof}
+(i) Since $\sum_iD_i(n)=m(n-1)$, at most $m(n-1)/(4m+1)<n/4$ vertices have in-degree larger than $4m$, so at
+least $3n/4$ vertices have weight at least $\min_{k\le4m}f(k)$. Also $S_n\le C_f\sum_i(1+D_i(n))\le C_f(1+m)n$.
+
+(ii) By~\eqref{eq:a}, for every $\eps>0$ there is $C_\eps$ with $|f(k)-ak|\le\eps k+C_\eps$ for all $k$. For
+$h\le mn$ and $j\le m$ this gives $|f(h+j)-f(h)|\le am+\eps(2mn+m)+2C_\eps$, so $\limsup_n\kappa_n\le2m\eps$.
+\end{proof}
+
+\subsection{One birth}
+
+Let $J_1,\dots,J_m$ be the endpoints of the arcs sent by $n+1$, in the order in which they are chosen, and let
+$\beta_i=\#\{s\le m:\ J_s=i\}$ be the number of arcs from $n+1$ to $i\in[n]$. For a set $A$ and $e:A\to\{0,1,\dots\}$
+we write $|e|=\sum_{i\in A}e_i$, and $(m)_b=m(m-1)\cdots(m-b+1)$.
+
+\begin{lemma}\label{lem:burst}
+Fix $L\ge1$ and $K\ge0$. There are $n_0$, $C_0<\infty$ and numbers $\eps_n\to0$, depending only on $f$, $m$, $L$ and
+$K$, such that the following holds under either convention for every $n\ge n_0$, every set $A\subseteq[n]$ with
+$|A|\le L$ and $D_i(n)\le K$ for $i\in A$, and every $e:A\to\{0,1,\dots\}$.
+\begin{enumerate}
+\item $\Pp(\beta_i=e_i\ \forall i\in A\mid\cF_n)\le C_0\,n^{-|e|}$.
+\item If $e=\ind_B$ for a set $B\subseteq A$ with $b=|B|\ge1$ elements, then
+\[
+\Pp(\beta_i=e_i\ \forall i\in A\mid\cF_n)=(m)_b\,S_n^{-b}\prod_{i\in B}f(D_i(n))\,(1+\vartheta),\qquad
+|\vartheta|\le\eps_n .
+\]
+\item $\Pp(\beta_i=0\ \forall i\in A\mid\cF_n)=1-\frac m{S_n}\sum_{i\in A}f(D_i(n))+\vartheta'$ with
+$|\vartheta'|\le\eps_n/n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Given $\cF_n$ and $J_1,\dots,J_{s-1}$, the slot $s$ chooses $i$ with probability $f(D^{(s)}_i)/S^{(s)}$, where under
+(F) $D^{(s)}_i=D_i(n)$ and $S^{(s)}=S_n$, and under (U) $D^{(s)}_i=D_i(n)+\#\{s'<s:\ J_{s'}=i\}$ and
+$S^{(s)}=\sum_{j\le n}f(D^{(s)}_j)$. Under (U), $S^{(s)}-S_n$ is a sum over at most $m$ vertices $j$ of
+$f(D_j(n)+c_j)-f(D_j(n))$ with $D_j(n)\le mn$ and $c_j\le m$, so $|S^{(s)}-S_n|\le m\kappa_nn$. Choose $n_0$ with
+$m\kappa_n\le\sigma_-/2$ for $n\ge n_0$. By Lemma~\ref{lem:apriori}, in both conventions
+\begin{equation}\label{eq:Sratio}
+S^{(s)}\ge\sigma_-n/2,\qquad \Bigl|\frac{S^{(s)}}{S_n}-1\Bigr|\le\frac{m\kappa_n}{\sigma_-}.
+\end{equation}
+A vertex $i\in A$ has $D^{(s)}_i\le K+m$, so it is chosen at slot $s$ with conditional probability at most
+$c_1/n$, where $c_1=2f^*(K+m)/\sigma_-$.
+
+(1) The event $\{\beta_i=e_i\ \forall i\in A\}$ is contained in the union, over sets $Q$ of $|e|$ slots and maps
+$\pi:Q\to A$ with $|\pi^{-1}(i)|=e_i$, of the events $\{J_s=\pi(s)\ \forall s\in Q\}$. There are at
+most $2^mL^m$ pairs $(Q,\pi)$, and by the chain rule each event has conditional probability at most
+$(c_1/n)^{|e|}$. Take $C_0=2^mL^m\max(1,c_1)^m$.
+
+(2) The event is the disjoint union, over injective maps $\pi$ from a set $Q$ of $b$ slots onto $B$, of the
+events $E_{Q,\pi}=\{J_s=\pi(s)\ \forall s\in Q;\ J_s\notin A\ \forall s\notin Q\}$. There are $(m)_b$ such
+pairs. On $E_{Q,\pi}$, when slot $s\in Q$ is filled, the vertex $\pi(s)$ has not been chosen before, so its
+current in-degree is $D_{\pi(s)}(n)$ in both conventions, and it is chosen with probability
+$f(D_{\pi(s)}(n))/S^{(s)}$. A slot $s\notin Q$ avoids $A$ with probability between $1-Lc_1/n$ and $1$. By the chain
+rule and~\eqref{eq:Sratio}, $\Pp(E_{Q,\pi}\mid\cF_n)=S_n^{-b}\prod_{i\in B}f(D_i(n))(1+\vartheta)$ with
+\[
+\Bigl(1+\frac{m\kappa_n}{\sigma_-}\Bigr)^{-m}\Bigl(1-\frac{Lc_1}n\Bigr)^m\le1+\vartheta\le
+\Bigl(1-\frac{m\kappa_n}{\sigma_-}\Bigr)^{-m},
+\]
+and both bounds tend to $1$ by Lemma~\ref{lem:apriori}(ii).
+
+(3) The probability of no arc into $A$ is $1$ minus the sum of the probabilities of $\{\beta=e\text{ on }A\}$
+over $e\ne0$. The terms with $|e|=1$ are given by (2) with $b=1$; their errors add up to at most
+$Lmf^*(K)\eps_n/(\sigma_-n)$ by Lemma~\ref{lem:apriori}(i). There are at most $(m+1)^L$ vectors $e$ with
+$2\le|e|\le m$, and by (1) they contribute at most $(m+1)^LC_0n^{-2}$. Enlarging $\eps_n$ gives (3).
+\end{proof}
+
+
+\begin{remark}[Total degree]\label{rem:total}
+Let $\tilde f:\{0,1,\dots\}\to(0,\infty)$ satisfy $\tilde f(k)/k\to a\in[0,\infty)$, and let each endpoint be chosen
+with probability proportional to $\tilde f$ of the \emph{total} degree, under (U) or (F); the new vertex is not
+eligible. A vertex $i\ge2$ has total degree $D_i(n)+m$, and the seed has total degree $D_1(n)$. Put
+$f(k)=\tilde f(k+m)$, which satisfies~\eqref{eq:a}. Then every vertex $i\ge2$ has weight $f(D_i(n))$, and the total
+weight is $\tilde S_n=S_n+\tilde f(D_1(n))-f(D_1(n))$. If $D_1(n)\ge m$, then
+$|\tilde f(D_1(n))-f(D_1(n))|=|f(D_1(n)-m)-f(D_1(n))|\le n\kappa_n$, because $D_1(n)-m\le mn$; otherwise the
+difference is at most $2\max_{h\le2m}\tilde f(h)$. So $|\tilde S_n-S_n|=o(n)$ by Lemma~\ref{lem:apriori}(ii), and the
+same bound holds for the change of the seed's weight during a birth under (U). Theorems~\ref{thm:degrees}
+and~\ref{thm:local} hold for this rule, with this $f$ and with $\tilde S_n$ in place of $S_n$ in
+Theorem~\ref{thm:degrees}(1). Indeed, the proofs use $S_n$ only through Lemma~\ref{lem:apriori}(i), which holds for
+$\tilde S_n$ with $\sigma_-/2$ in place of $\sigma_-$ and $2\sigma_+$ in place of $\sigma_+$ for all large $n$, and
+through~\eqref{eq:Sratio} and Lemma~\ref{lem:burst}, which hold with $\tilde S_n$ for sets $A\subseteq\{2,\dots,n\}$
+because the perturbation is $o(n)$. In Lemma~\ref{lem:drift} the seed is a single vertex, and it affects the drift of $N_k$ only
+when $D_1(n)\le k$. Then its weight is at most $\max_{h\le k+m}\tilde f(h)$, so it is chosen with probability
+$O(1/n)$ under both rules, and its contribution is absorbed in $\bar\rho_k(n)$. In
+Section~\ref{sec:degrees}, Lemma~\ref{lem:X}(4) becomes $s(y_n)=\tilde S_n/n+o(1)$, which is all that the bound on
+$\rho_k(n)$ uses. Patterns and balls exclude the seed (Sections~\ref{sec:patterns} and~\ref{sec:balls}), and the
+proof of Theorem~\ref{thm:local}(2) uses only the in-degrees.
+\end{remark}
+
+\subsection{The birth process}
+
+Let $E_0,E_1,\dots$ be independent exponential random variables with mean $1$, let $\tau_0=0$ and
+$\tau_k=\sum_{i<k}E_i/f(i)$, and let $Z_v=\max\{k:\ \tau_k\le v\}$ for $v\ge0$. Thus $Z$ is the pure birth
+process started at $0$ which jumps from $k$ to $k+1$ at rate $f(k)$. Put
+\[
+P_k(v)=\Pp(Z_v=k),\qquad g(v)=\E f(Z_v).
+\]
+For $j\ge0$ let $P_{jk}(v)$ be the same probabilities for the process started at $j$, which uses the rates
+$f(j),f(j+1),\dots$; thus $P_k=P_{0k}$.
+
+\begin{lemma}\label{lem:birth}
+\begin{enumerate}
+\item $Z_v<\infty$ almost surely. Each $P_{jk}$ is continuously differentiable on $[0,\infty)$, and with $P_{j,j-1}=0$,
+\begin{equation}\label{eq:forward}
+P_{jk}'=f(k-1)P_{j,k-1}-f(k)P_{jk}\quad(k\ge j),\qquad P_{jk}(0)=\ind\{k=j\}.
+\end{equation}
+For $k\ge0$, $\tau_{k+1}$ has the continuous density $f(k)P_k$.
+\item $\E Z_v=\int_0^vg(w)\,dw\le e^{C_fv}-1$, so $g(v)\le C_fe^{C_fv}$. Moreover $g(v)\ge f(0)e^{-f(0)v}>0$.
+\item For $d>0$,
+\[
+\int_0^\infty e^{-dv/m}g(v)\,dv=M(d)\in(0,\infty],\qquad \frac dm\int_0^\infty e^{-dv/m}P_k(v)\,dv=p_k(d)\quad(k\ge0).
+\]
+In particular, if $M(d)<\infty$ then $p(d)$ is the law of $Z_{\mathsf e}$ for an independent exponential time $\mathsf e$ with mean
+$m/d$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Since $f(i)\le C_f(i+1)$, we have $\tau_k\ge\tau'_k=\sum_{i<k}E_i/(C_f(i+1))$. By R\'enyi's representation,
+$\tau'_k$ has the law of the maximum of $k$ independent exponential variables with mean $1/C_f$, so
+$\Pp(\tau'_k\le v)=(1-e^{-C_fv})^k\to0$, and $Z_v\le Z'_v=\max\{k:\tau'_k\le v\}<\infty$. We prove the remaining claims
+for $j=0$; the general case is the same with shifted rates. $P_0(v)=e^{-f(0)v}$, and $\tau_1$ has density
+$f(0)P_0$. Suppose $\tau_k$ has a continuous density $q_k$. Since $E_k$ is independent of $\tau_k$,
+\[
+P_k(v)=\int_0^vq_k(w)e^{-f(k)(v-w)}\,dw,\qquad \Pp(\tau_{k+1}\le v)=\int_0^vq_k(w)\bigl(1-e^{-f(k)(v-w)}\bigr)dw .
+\]
+Differentiating, $\tau_{k+1}$ has the continuous density $f(k)P_k$, and $P_k'=q_k-f(k)P_k=f(k-1)P_{k-1}-f(k)P_k$.
+
+(2) By Tonelli and (1), $\E Z_v=\sum_{k\ge0}\Pp(\tau_{k+1}\le v)=\sum_{k\ge0}\int_0^vf(k)P_k=\int_0^vg$. Also
+$\E Z_v\le\E Z'_v=\sum_{k\ge1}(1-e^{-C_fv})^k=e^{C_fv}-1$, and $g(v)\le C_f(1+\E Z_v)$. Finally
+$g(v)\ge f(0)P_0(v)$.
+
+(3) With $z=d/m$, (1) gives $\int_0^\infty e^{-zv}f(k)P_k(v)\,dv=\E e^{-z\tau_{k+1}}=\prod_{i\le k}f(i)/(z+f(i))=
+R_{k+1}(d)$; sum over $k$ by Tonelli. If $\mathsf e$ is exponential with rate $z$ and independent of $Z$, then
+$z\int_0^\infty e^{-zv}P_k(v)\,dv=\Pp(\tau_k\le\mathsf e<\tau_{k+1})=\E e^{-z\tau_k}-\E e^{-z\tau_{k+1}}=R_k(d)-R_{k+1}(d)$.
+If $M(d)<\infty$ then $R_k(d)\to0$, so these numbers sum to $1$.
+\end{proof}
+
+\subsection{The function $M$}
+
+\begin{lemma}\label{lem:M}
+\begin{enumerate}
+\item If $0<d<ma$ then $M(d)=\infty$. If $d>ma$ then $M(d)<\infty$.
+\item On $(ma,\infty)$ the function $M$ is continuous and strictly decreasing, $M(d)\to0$ as $d\to\infty$, and
+$M(d)\uparrow M(ma)$ as $d\downarrow ma$.
+\item The equation $M(d)=m$ has a solution $d\in(0,\infty)$ if and only if $M(ma)\ge m$. The solution is then
+unique and equals $c_f$. In all cases $c_f>0$ and $M(c_f)=\min\{m,M(ma)\}<\infty$.
+\item If $d>0$ and $M(d)<\infty$, then $p(d)$ is a probability vector,
+\[
+\sum_kkp_k(d)=M(d)\qquad\text{and}\qquad\sum_kf(k)p_k(d)=\frac dmM(d).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Let $0<d<ma$. Choose $\alpha<a$ with $\beta=d/(m\alpha)<1$, and $i_0\ge1$ with $f(i)\ge\alpha i$ for $i\ge i_0$.
+Since $\log(1+x)\le x$,
+\[
+R_k(d)\ge R_{i_0}(d)\exp\Bigl(-\sum_{i_0\le i<k}\frac d{mf(i)}\Bigr)\ge R_{i_0}(d)\,e^{-\beta}\Bigl(\frac{i_0}k\Bigr)^\beta,
+\]
+which is not summable. Now let $d>ma$. Choose $\alpha'>a$ with $\beta=d/(m\alpha')>1$ (any $\alpha'\in(0,d/m)$ if
+$a=0$), and $i_0\ge1$ with $f(i)\le\alpha'i$ for $i\ge i_0$. Since $\log(1+x)$ is increasing and
+$\log(1+x)\ge x/(1+x)$,
+\[
+\log\Bigl(1+\frac d{mf(i)}\Bigr)\ge\log\Bigl(1+\frac\beta i\Bigr)\ge\frac\beta{i+\beta},\qquad
+R_k(d)\le R_{i_0}(d)\Bigl(\frac{i_0+\beta}{k+\beta}\Bigr)^\beta,
+\]
+which is summable.
+
+(2) Each $R_k$ is continuous and nonincreasing in $d$, and $R_1$ is strictly decreasing. On $[d_0,\infty)$ with
+$d_0>ma$ the series is dominated by $\sum_kR_k(d_0)<\infty$, which gives continuity and the limit $0$ at infinity by
+dominated convergence. The limit at $ma$ follows by monotone convergence; for $a=0$ it is $\sum_k1=\infty$.
+
+(3) By (1) and (2), $M(d)=\infty\ne m$ for $0<d<ma$, and $M$ maps $(ma,\infty)$ continuously and strictly
+decreasingly onto $(0,M(ma))$. So $M(d)=m$ has a solution in $(ma,\infty)$ exactly when $M(ma)>m$, and the point
+$d=ma$ is a solution exactly when $a>0$ and $M(ma)=m$. This is~\eqref{eq:cf}. If $a=0$ then $M(ma)=\infty$ and
+$c_f>0$; if $a>0$ then $c_f\ge ma>0$.
+
+(4) By Lemma~\ref{lem:birth}(3), $p(d)$ is a probability vector, and $\sum_kkp_k(d)=\sum_{k\ge1}R_k(d)=M(d)$.
+Since $R_{k+1}(d)=R_k(d)\,mf(k)/(d+mf(k))$, we have $f(k)p_k(d)=f(k)R_k(d)\,d/(d+mf(k))=(d/m)R_{k+1}(d)$; sum over
+$k$.
+\end{proof}
+
+\section{The degree law}\label{sec:degrees}
+
+\subsection{The drift}
+
+\begin{lemma}\label{lem:drift}
+For every $k\ge0$ there are deterministic numbers $\bar\rho_k(n)\to0$ (for $n<n_0$ of Lemma~\ref{lem:burst} take
+$\bar\rho_k(n)=2\Theta_k+m+1$) such that, under either convention,
+\[
+\Bigl|\E\bigl[N_k(n+1)-N_k(n)\bigm|\cF_n\bigr]-\ind\{k=0\}-\frac m{S_n}\bigl(f(k-1)N_{k-1}(n)-f(k)N_k(n)\bigr)\Bigr|
+\le\bar\rho_k(n),
+\]
+where $f(-1)N_{-1}=0$. Moreover $|N_k(n+1)-N_k(n)|\le m+1$.
+\end{lemma}
+
+\begin{proof}
+The new vertex has in-degree $0$. Every arc changes the in-degree of one vertex by one, so it changes $N_k$ by at most
+one; this gives the second claim. A vertex $i\le n$ leaves the class $k$ if $D_i(n)=k$ and $\beta_i\ge1$, and enters
+it if $D_i(n)=k-j$ and $\beta_i=j$ for some $j\ge1$. Apply Lemma~\ref{lem:burst} with $A=\{i\}$ and the bound $K=k$.
+For $D_i(n)=k$, $\Pp(\beta_i\ge1\mid\cF_n)=mf(k)S_n^{-1}(1+\vartheta)+O(n^{-2})$. For $D_i(n)=k-1$,
+$\Pp(\beta_i=1\mid\cF_n)=mf(k-1)S_n^{-1}(1+\vartheta)$. For $D_i(n)=k-j$ with $j\ge2$, the probability is $O(n^{-2})$.
+Summing over the at most $n$ vertices concerned and using $S_n\ge\sigma_-n$, the error is at most
+$2mf^*(k)\eps_n/\sigma_-+O(1/n)$.
+\end{proof}
+
+\subsection{The state space and the limit equation}
+
+Let
+\[
+\cX=\Bigl\{x\in[0,1]^{\{0,1,\dots\}}:\ \sum_kx_k=1,\ \sum_kkx_k\le m\Bigr\},
+\]
+with the product topology, which is given by the metric $\varrho(x,x')=\sum_k2^{-k}|x_k-x'_k|$. Since
+$\sum_kkN_k(n)=m(n-1)$, every $y_n$ lies in $\cX$. For $x\in\cX$ put
+\begin{equation}\label{eq:s}
+s(x)=\sum_kf(k)x_k+a\Bigl(m-\sum_kkx_k\Bigr)=am+\sum_k(f(k)-ak)x_k ,
+\end{equation}
+which is finite because $f(k)\le C_f(k+1)$, and
+\begin{equation}\label{eq:F}
+F_k(x)=\ind\{k=0\}-x_k+\frac m{s(x)}\bigl(f(k-1)x_{k-1}-f(k)x_k\bigr)\qquad(k\ge0),
+\end{equation}
+with $f(-1)x_{-1}=0$. The term $a(m-\sum_kkx_k)$ is the weight carried by the part of the first moment that has
+escaped to infinite degree.
+
+\begin{lemma}\label{lem:X}
+\begin{enumerate}
+\item $\cX$ is convex and compact.
+\item For $x,x'\in\cX$ and $K\ge0$,
+\[
+|s(x)-s(x')|\le\sum_{k\le K}|f(k)-ak|\,|x_k-x'_k|+2m\sup_{k>K}\frac{|f(k)-ak|}k .
+\]
+Hence $s$ is continuous on $\cX$, and so is every $F_k$.
+\item $\sigma_-\le s\le\sigma_+$ on $\cX$, and $|F_k|\le\Theta_k=2+m(f(k-1)+f(k))/\sigma_-$, with $f(-1)=0$.
+\item $s(y_n)=S_n/n+am/n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Convexity is clear. If $x^{(j)}\in\cX$ converge coordinatewise to $x$, then $\sum_kkx_k\le m$ and
+$\sum_kx_k\le1$ by Fatou's lemma, and $\sum_{k\le K}x_k=\lim_j\sum_{k\le K}x^{(j)}_k\ge1-m/(K+1)$ for every
+$K$; so $x\in\cX$. Thus $\cX$ is a closed subset of the compact space $[0,1]^{\{0,1,\dots\}}$.
+
+(2) For $k>K\ge0$ we have $k\ge1$ and $|f(k)-ak|x_k\le\sup_{k'>K}(|f(k')-ak'|/k')\,kx_k$, and $\sum_kkx_k\le m$.
+By~\eqref{eq:a} the supremum tends to $0$ as $K\to\infty$, which gives continuity. Each $F_k$ is a continuous function
+of $x_{k-1}$, $x_k$ and $s(x)$, and $s\ge\sigma_->0$ by (3).
+
+(3) $s(x)\ge\sum_{k\le4m}f(k)x_k\ge\min_{k\le4m}f(k)\,(1-m/(4m+1))\ge\sigma_-$, and
+$s(x)\le\sum_kC_f(k+1)x_k+am\le\sigma_+$. The bound on $F_k$ follows.
+
+(4) $\sum_kky_k(n)=m(n-1)/n$.
+\end{proof}
+
+An \emph{entire solution} is a map $x:\mathbb R\to\cX$, $u\mapsto x(u)=(x_k(u))_{k\ge0}$, such that every coordinate
+$x_k$ is continuous and
+\begin{equation}\label{eq:ode}
+x_k(u)-x_k(u')=\int_{u'}^uF_k(x(w))\,dw\qquad(u,u'\in\mathbb R,\ k\ge0).
+\end{equation}
+Then $u\mapsto x(u)$ is continuous into $(\cX,\varrho)$, the integrand is continuous, and each $x_k$ is
+continuously differentiable with $\dot x_k=F_k(x)$. Let $\cE$ be the set of entire solutions, with the topology of
+uniform convergence on compact sets in every coordinate.
+
+\begin{lemma}\label{lem:E}
+$\cE$ is compact and metrizable, and $x(\cdot+v)\in\cE$ for every $x\in\cE$ and $v\in\mathbb R$.
+\end{lemma}
+
+\begin{proof}
+Translation invariance holds because~\eqref{eq:ode} is autonomous. The topology is given by the metric
+$\sum_{k\ge0,U\ge1}2^{-k-U}\min\{1,\sup_{|u|\le U}|x_k(u)-x'_k(u)|\}$. By Lemma~\ref{lem:X}(3) every coordinate of
+every element of $\cE$ takes values in $[0,1]$ and is $\Theta_k$-Lipschitz. By the Arzel\`a--Ascoli theorem and a
+diagonal argument, every sequence $x^{(j)}$ in $\cE$ has a subsequence along which every coordinate converges
+uniformly on compact sets to a continuous function $x_k$. By Lemma~\ref{lem:X}(1), $x(u)\in\cX$. Uniform convergence of
+every coordinate on $[-U,U]$ implies $\sup_{|w|\le U}\varrho(x^{(j)}(w),x(w))\to0$, and $F_k$ is uniformly
+continuous on the compact metric space $(\cX,\varrho)$. So $F_k(x^{(j)}(w))\to F_k(x(w))$ uniformly on $[-U,U]$,
+and~\eqref{eq:ode} passes to the limit. Thus $x\in\cE$.
+\end{proof}
+
+\subsection{The stochastic approximation}
+
+Put $\gamma_n=1/(n+1)$, and define times $t_1=0$ and $t_{n+1}=t_n+\gamma_n$, so that $t_n\to\infty$. Let
+$\bar y:[0,\infty)\to\cX$ be the piecewise linear interpolation with $\bar y(t_n)=y_n$; it takes values in $\cX$ by
+convexity. Since $y_k(n+1)-y_k(n)=\gamma_n(N_k(n+1)-N_k(n)-y_k(n))$, Lemma~\ref{lem:drift} gives
+\begin{equation}\label{eq:SA}
+y_k(n+1)=y_k(n)+\gamma_n\bigl(F_k(y_n)+\rho_k(n)+\xi_k(n+1)\bigr),
+\end{equation}
+where $\xi_k(n+1)=N_k(n+1)-N_k(n)-\E[N_k(n+1)-N_k(n)\mid\cF_n]$ and $\rho_k(n)$ is $\cF_n$-measurable. By
+Lemma~\ref{lem:drift}, Lemma~\ref{lem:apriori}(i) and Lemma~\ref{lem:X}(3),(4),
+\[
+|\rho_k(n)|\le\bar\rho_k(n)+m(f(k-1)+f(k))\Bigl|\frac n{S_n}-\frac1{s(y_n)}\Bigr|
+\le\bar\rho_k(n)+\frac{am^2(f(k-1)+f(k))}{\sigma_-^2\,n}=:\bar\rho'_k(n)\to0 .
+\]
+Also $|\xi_k(n+1)|\le2(m+1)$ and $|y_k(n+1)-y_k(n)|\le(m+2)\gamma_n$. The martingales
+$\mathcal M_k(n)=\sum_{j=1}^{n-1}\gamma_j\xi_k(j+1)$ are bounded in $L^2$, since $\sum_j\gamma_j^2<\infty$. Let
+$\Omega_0$ be the event, of probability one, on which all of them converge.
+
+\begin{lemma}\label{lem:apt}
+On $\Omega_0$, for every $k\ge0$ and $U>0$,
+\[
+\sup_{\mathsf T\le \mathsf T'\le \mathsf T+U}\Bigl|\bar y_k(\mathsf T')-\bar y_k(\mathsf T)-\int_{\mathsf T}^{\mathsf T'}F_k(\bar y(w))\,dw\Bigr|\longrightarrow0\qquad(\mathsf T\to\infty).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $n=\max\{j:\ t_j\le \mathsf T\}$ and $n'=\max\{j:\ t_j\le \mathsf T'\}$. Then $\sum_{j=n}^{n'-1}\gamma_j=t_{n'}-t_n\le U+1$.
+By~\eqref{eq:SA},
+\[
+y_k(n')-y_k(n)=\sum_{j=n}^{n'-1}\gamma_jF_k(y_j)+\sum_{j=n}^{n'-1}\gamma_j\rho_k(j)+\mathcal M_k(n')-\mathcal M_k(n).
+\]
+We compare each term with the corresponding part of the claim.
+\begin{itemize}
+\item $|\bar y_k(\mathsf T)-y_k(n)|$ and $|\bar y_k(\mathsf T')-y_k(n')|$ are at most $(m+2)\gamma_n$.
+\item The second sum is at most $(U+1)\sup_{j\ge n}\bar\rho'_k(j)$.
+\item $|\mathcal M_k(n')-\mathcal M_k(n)|\le2\sup_{j\ge n}|\mathcal M_k(j)-\mathcal M_k(\infty)|$.
+\item For $w\in[t_j,t_{j+1}]$ the point $\bar y(w)$ is a convex combination of $y_j$ and $y_{j+1}$, so
+$|\bar y_i(w)-y_i(j)|\le(m+2)\gamma_j$ for every $i$ and $\varrho(\bar y(w),y_j)\le2(m+2)\gamma_j$. Since $F_k$ is
+uniformly continuous on $(\cX,\varrho)$, the first sum differs from $\int_{t_n}^{t_{n'}}F_k(\bar y(w))\,dw$ by at most
+$(U+1)\sup_{j\ge n}\omega_k(2(m+2)\gamma_j)$, where $\omega_k$ is a modulus of continuity of $F_k$.
+\item $\bigl|\int_{t_n}^{t_{n'}}-\int_{\mathsf T}^{\mathsf T'}\bigr|\le2\Theta_k\gamma_n$.
+\end{itemize}
+All bounds tend to $0$ as $\mathsf T\to\infty$, uniformly in $\mathsf T'\in[\mathsf T,\mathsf T+U]$.
+\end{proof}
+
+\begin{lemma}\label{lem:limits}
+On $\Omega_0$, for every sequence $\mathsf T_j\to\infty$ there are a subsequence $(\mathsf T_{j'})$ and $x\in\cE$ such that
+$\bar y_k(\mathsf T_{j'}+u)\to x_k(u)$ uniformly on compact sets of $u$, for every $k$.
+\end{lemma}
+
+\begin{proof}
+Fix $k$ and $U\in\mathbb N$, and consider $\varphi_j(u)=\bar y_k(\mathsf T_j+u)$ on $[-U,U]$ for $\mathsf T_j\ge U$. By
+Lemma~\ref{lem:apt} applied with $\mathsf T=\mathsf T_j-U$ and with $2U$ in place of $U$, and by $|F_k|\le\Theta_k$, there are $\eta_j\to0$ with
+$|\varphi_j(u)-\varphi_j(u')|\le\Theta_k|u-u'|+\eta_j$. Such a sequence of functions with values in $[0,1]$
+has a uniformly convergent subsequence. Indeed, choose a subsequence converging at every rational point of
+$[-U,U]$. Given $\eps>0$, take $\delta$ with $\Theta_k\delta<\eps$ and a finite $\delta$-net of rational points, and
+take $j,j'$ so large that $\eta_j,\eta_{j'}<\eps$ and the values at the net differ by less than $\eps$. Then
+$\sup_{[-U,U]}|\varphi_j-\varphi_{j'}|<5\eps$. A diagonal argument over $k$ and $U$ gives a subsequence along which
+every coordinate converges uniformly on compact sets to a continuous function $x_k$. As in Lemma~\ref{lem:E},
+$x(u)\in\cX$, and $F_k(\bar y(\mathsf T_{j'}+w))\to F_k(x(w))$ uniformly on $[-U,U]$. Letting $j'\to\infty$ in
+Lemma~\ref{lem:apt} gives~\eqref{eq:ode}.
+\end{proof}
+
+\subsection{The time change}
+
+Fix $x\in\cE$ and put $\varsigma(u)=s(x(u))$, a continuous function with values in $[\sigma_-,\sigma_+]$. Let
+\[
+t(u)=\int_0^u\frac m{\varsigma(w)}\,dw .
+\]
+This is a continuously differentiable increasing bijection of $\mathbb R$. Let $u(t)$ be its inverse, and define
+\begin{gather*}
+N(t)=e^{u(t)},\qquad \Lambda(t)=N(t)\,\varsigma(u(t)),\qquad Y_k(t)=N(t)\,x_k(u(t)),\\
+\Delta(t)=mN(t)-\sum_kkY_k(t).
+\end{gather*}
+Thus $0\le\Delta(t)\le mN(t)$. The function $N$ plays the role of the number of vertices, $Y_k$ of the number of
+vertices of in-degree $k$, $\Lambda$ of the total weight, and $\Delta$ of the missing first moment.
+
+\begin{lemma}\label{lem:timechange}
+For every $x\in\cE$:
+\begin{enumerate}
+\item $N'=\Lambda/m$, $N(t)\to0$ as $t\to-\infty$, $\sum_kY_k=N$, and $\Lambda=\sum_kf(k)Y_k+a\Delta$.
+\item $Y_k'=\ind\{k=0\}\Lambda/m+f(k-1)Y_{k-1}-f(k)Y_k$ for every $k$, with $f(-1)Y_{-1}=0$.
+\item $Y_k(t)=\frac1m\int_{-\infty}^tP_k(t-v)\Lambda(v)\,dv$ for every $k$ and $t$.
+\item $\Delta(t)=\Delta(0)e^{at}$ for all $t$; if $a=0$ then $\Delta\equiv0$.
+\item For all $t$,
+\begin{equation}\label{eq:renewal}
+\Lambda(t)=a\Delta(t)+\frac1m\int_0^\infty g(v)\Lambda(t-v)\,dv,\qquad
+mN(t)=\Delta(t)+\int_0^\infty g(v)N(t-v)\,dv .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $du/dt=\varsigma(u(t))/m$, so $N'=N\varsigma/m=\Lambda/m$. As $t\to-\infty$, $u(t)\to-\infty$. The other two
+identities are $\sum_kx_k=1$ and~\eqref{eq:s} multiplied by $N$.
+
+(2) By the chain rule and~\eqref{eq:F},
+\begin{align*}
+Y_k'&=\frac\Lambda mx_k+N\frac{\varsigma}m\Bigl(\ind\{k=0\}-x_k+\frac m\varsigma\bigl(f(k-1)x_{k-1}-f(k)x_k\bigr)\Bigr)\\
+&=\ind\{k=0\}\frac\Lambda m+f(k-1)Y_{k-1}-f(k)Y_k .
+\end{align*}
+
+(3) Fix $t_0$. For $t\ge t_0$ put
+\[
+\tilde Y_k(t)=\sum_{j\le k}Y_j(t_0)P_{jk}(t-t_0)+\frac1m\int_{t_0}^tP_{0k}(t-v)\Lambda(v)\,dv .
+\]
+By~\eqref{eq:forward}, and because $\Lambda$ is continuous and $P_{0k}$ is continuously differentiable,
+the functions $\tilde Y_k$ satisfy the equations in (2) on $[t_0,\infty)$, with $\tilde Y_k(t_0)=Y_k(t_0)$. These
+equations form a triangular system of linear differential equations: given $Y_{k-1}$, the equation for $Y_k$ is a
+linear equation of first order. By induction on $k$, $\tilde Y_k=Y_k$ on $[t_0,\infty)$. The first sum lies between
+$0$ and $\sum_jY_j(t_0)=N(t_0)$, which tends to $0$ as $t_0\to-\infty$, and the integral increases to
+$\frac1m\int_{-\infty}^t$ by monotone convergence.
+
+(4) By (3) and Tonelli's theorem,
+\[
+\sum_kf(k)Y_k(w)=\frac1m\int_{-\infty}^wg(w-v)\Lambda(v)\,dv,\qquad\sum_kkY_k(t)=\frac1m\int_{-\infty}^t\E[Z_{t-v}]
+\Lambda(v)\,dv .
+\]
+By Lemma~\ref{lem:birth}(2), $\E Z_{t-v}=\int_v^tg(w-v)\,dw$; inserting this and using Tonelli again,
+\[
+\sum_kkY_k(t)=\int_{-\infty}^t\sum_kf(k)Y_k(w)\,dw=\int_{-\infty}^t\bigl(\Lambda(w)-a\Delta(w)\bigr)dw .
+\]
+By (1), $mN(t)=\int_{-\infty}^t\Lambda(w)\,dw<\infty$. Subtracting, $\Delta(t)=a\int_{-\infty}^t\Delta(w)\,dw$; all
+terms are finite since $0\le\Delta\le mN$ and $N(t)\le N(0)e^{\sigma_-t/m}$ for $t\le0$, because
+$N'/N=\varsigma/m\ge\sigma_-/m$. If $a=0$ this gives $\Delta\equiv0$. If $a>0$, then $\Delta$ is
+continuously differentiable with $\Delta'=a\Delta$, so $\Delta(t)=\Delta(0)e^{at}$.
+
+(5) The first identity is (1) combined with the formula for $\sum_kf(k)Y_k$ in the proof of (4). For the second,
+by (1), Tonelli and Lemma~\ref{lem:birth}(2),
+\[
+\int_0^\infty g(v)N(t-v)\,dv=\frac1m\int_{-\infty}^t\Lambda(w)\int_0^{t-w}g(v)\,dv\,dw=\frac1m\int_{-\infty}^t
+\E[Z_{t-w}]\Lambda(w)\,dw=\sum_kkY_k(t),
+\]
+which is $mN(t)-\Delta(t)$.
+\end{proof}
+
+\begin{lemma}\label{lem:nodefect}
+If $M(ma)\ge m$, then $\Delta\equiv0$ for every $x\in\cE$.
+\end{lemma}
+
+\begin{proof}
+For $a=0$ this is Lemma~\ref{lem:timechange}(4). Let $a>0$, and suppose that $\Delta(0)>0$. By
+Lemma~\ref{lem:birth}(3) with $d=ma$, $\frac1m\int_0^\infty g(v)e^{a(t-v)}\,dv=e^{at}M(ma)/m$. Since all terms
+in~\eqref{eq:renewal} are nonnegative, $\Lambda(t)\ge a\Delta(0)e^{at}$, and if
+$\Lambda(t)\ge a\Delta(0)e^{at}\sum_{i<I}(M(ma)/m)^i$ for all $t$, then inserting this into~\eqref{eq:renewal} gives the
+same bound with $I+1$ in place of $I$. Since $M(ma)/m\ge1$, this gives $\Lambda(0)\ge a\Delta(0)I$ for every $I$
+(and $\Lambda(0)=\infty$ if $M(ma)=\infty$), which is impossible.
+\end{proof}
+
+\subsection{Entire solutions are constant}
+
+\begin{proposition}\label{prop:entire}
+Every entire solution is constant and equal to $p(c_f)$, and $s(p(c_f))=c_f$.
+\end{proposition}
+
+\begin{proof}
+The last identity follows from Lemma~\ref{lem:M}(4): $s(p(c_f))=(c_f/m)M(c_f)+a(m-M(c_f))$, and either $M(c_f)=m$ or
+$c_f=ma$. We may assume $\cE\ne\emptyset$. The map $x\mapsto s(x(0))$ is continuous on $\cE$, so by
+Lemma~\ref{lem:E} it attains a maximum $s^*$ and a minimum $s_*$ on $\cE$, and by translation invariance
+\begin{equation}\label{eq:bounds}
+s_*\le s(x(u))\le s^*\qquad(x\in\cE,\ u\in\mathbb R).
+\end{equation}
+Let $x\in\cE$ and $\sigma\in\mathbb R$, and write $\tilde\varsigma(t)=\Lambda(t)/N(t)=\varsigma(u(t))$. Multiply the second
+identity of~\eqref{eq:renewal} at $t=0$ by $\sigma/m$ and subtract the first identity at $t=0$, written with
+$\Lambda(-v)=\tilde\varsigma(-v)N(-v)$. This gives
+\begin{equation}\label{eq:star}
+\frac1m\int_0^\infty g(v)N(-v)\bigl(\sigma-\tilde\varsigma(-v)\bigr)dv=\sigma N(0)-\Lambda(0)+\Delta(0)\Bigl(a-\frac\sigma m\Bigr),
+\end{equation}
+where both integrals involved are finite by~\eqref{eq:renewal}.
+
+\emph{Step 1.} Let $x\in\cE$ with $s(x(0))=s^*$, and take $\sigma=s^*$. Then $\sigma N(0)=\Lambda(0)$, and by
+\eqref{eq:bounds} the left side of~\eqref{eq:star} is nonnegative; so $\Delta(0)(a-s^*/m)\ge0$. Suppose
+$\Delta(0)=0$. Then the left side vanishes. Its integrand is nonnegative, and $g>0$ and $N>0$, so
+$\tilde\varsigma(-v)=s^*$ for almost every $v\ge0$, hence for every $v\ge0$ by continuity. By
+Lemma~\ref{lem:timechange}(1), $N(-v)=N(0)e^{-s^*v/m}$ for $v\ge0$, and the second identity of~\eqref{eq:renewal}
+at $t=0$ together with Lemma~\ref{lem:birth}(3) gives $m=M(s^*)$. By Lemma~\ref{lem:M}(3), $M(ma)\ge m$ and
+$s^*=c_f$.
+
+\emph{Step 2.} In the same way, if $x\in\cE$ has $s(x(0))=s_*$, then with $\sigma=s_*$ the left side
+of~\eqref{eq:star} is nonpositive, so $\Delta(0)(a-s_*/m)\le0$; and if $\Delta(0)=0$, then $M(ma)\ge m$ and
+$s_*=c_f$.
+
+\emph{Step 3.} If $M(ma)\ge m$, then $\Delta\equiv0$ by Lemma~\ref{lem:nodefect}, and Steps~1 and~2 give
+$s^*=s_*=c_f$. If $M(ma)<m$, then by Steps~1 and~2 the maximising and the minimising solutions both have
+$\Delta(0)>0$, so $s^*\le ma\le s_*$, and hence $s^*=s_*=ma=c_f$. In both cases $s(x(u))=c_f$ for all $x\in\cE$ and
+$u\in\mathbb R$.
+
+\emph{Step 4.} Let $x\in\cE$. Then $\varsigma\equiv c_f$, so $t(u)=mu/c_f$, $N(t)=e^{c_ft/m}$ and
+$\Lambda(t)=c_fe^{c_ft/m}$. By Lemma~\ref{lem:timechange}(3) and Lemma~\ref{lem:birth}(3),
+\[
+x_k(u(t))=\frac{Y_k(t)}{N(t)}=\frac{c_f}m\int_{-\infty}^tP_k(t-v)e^{-c_f(t-v)/m}\,dv=\frac{c_f}m\int_0^\infty
+e^{-c_fw/m}P_k(w)\,dw=p_k(c_f).
+\]
+Since $t\mapsto u(t)$ is onto $\mathbb R$, $x\equiv p(c_f)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:degrees}}
+
+Fix $\omega\in\Omega_0$ and a sequence $n_j\to\infty$. By Lemma~\ref{lem:limits} with $\mathsf T_j=t_{n_j}$ and by
+Proposition~\ref{prop:entire}, a subsequence of $y_{n_j}=\bar y(t_{n_j})$ converges coordinatewise to
+$p(c_f)$. Hence $y_n\to p(c_f)$ coordinatewise. Since $y_n$ and $p(c_f)$ are probability vectors, the convergence
+holds in $\ell^1$ by Scheff\'e's lemma. This is~(2). By Lemma~\ref{lem:X}(2),(4) and Proposition~\ref{prop:entire},
+$S_n/n=s(y_n)-am/n\to s(p(c_f))=c_f$, which is~(1). For~(3),
+\[
+\frac1n\sum_iD_i(n)\ind\{D_i(n)>K\}=\frac{m(n-1)}n-\sum_{k\le K}ky_k(n)\longrightarrow m-\sum_{k\le K}kp_k(c_f),
+\]
+and $\sum_kkp_k(c_f)=M(c_f)=\min\{m,M(ma)\}$ by Lemma~\ref{lem:M}. \qed
+
+\section{Pattern counts}\label{sec:patterns}
+
+\subsection{Patterns}
+
+A \emph{shape} $T$ is a finite set $V(T)$ together with a function $\mu_T$ on ordered pairs of distinct elements of
+$V(T)$ with values in $\{0,1,2,\dots\}$, such that the multigraph with $\mu_T(u,w)$ arcs from $u$ to $w$ is connected
+when orientations are ignored. We write $\deg^\pm_T(u)$ for the in- and out-degrees, counted with multiplicity. The
+shape is a \emph{tree} if $\mu_T\le1$, $\mu_T(u,w)\mu_T(w,u)=0$, and the underlying simple graph is a tree;
+otherwise it is \emph{cyclic}. A \emph{pattern} is a pair $(T,k)$ of a shape and a labelling
+$k:V(T)\to\{0,1,\dots\}$. An \emph{embedding} of $(T,k)$ in $G_n$ is an injective map $\varphi:V(T)\to\{2,\dots,n\}$
+such that $G_n$ has at least $\mu_T(u,w)$ arcs from $\varphi(u)$ to $\varphi(w)$ for all $u\ne w$, and
+$D_{\varphi(u)}(n)=k_u$ for all $u$. Let $\Emb_n(T,k)$ be the set of embeddings and $X_n(T,k)$ their number. The seed
+$1$ is excluded so that every image vertex has out-degree $m$. The pattern is \emph{feasible} if
+$\deg^-_T(u)\le k_u$ and $\deg^+_T(u)\le m$ for all $u$; otherwise $X_n(T,k)=0$ for all $n$.
+
+For a tree pattern we use the following operations. For $u\in V(T)$ with $k_u\ge1$, $k-e_u$ is $k$ with $k_u$
+lowered by one. A vertex $v$ is a \emph{source} if every arc at $v$ points away from $v$; let $d_v=\deg^+_T(v)$ and
+let $w_1,\dots,w_{d_v}$ be its out-neighbours. Removing $v$ splits $T$ into $d_v$ trees $C_1,\dots,C_{d_v}$ with
+$w_j\in C_j$, and we label $C_j$ by $k^{(v)}$, which is $k$ with $k_{w_j}$ lowered by one. A single vertex with
+label $0$ is a source with $d_v=0$ and no components.
+
+\begin{proposition}\label{prop:patterns}
+Assume~\eqref{eq:a} and either convention. Almost surely, for every pattern $(T,k)$, $X_n(T,k)/n$ converges to a
+deterministic limit $c(T,k)$. The limit is $0$ if $(T,k)$ is cyclic or infeasible. For feasible tree patterns
+\begin{multline}\label{eq:rec}
+\Bigl(1+\frac m{c_f}\sum_{u\in V(T)}f(k_u)\Bigr)c(T,k)=\frac m{c_f}\sum_{u:\,k_u\ge1}f(k_u-1)\,c(T,k-e_u)\\
++\sum_{v\ \mathrm{source},\ k_v=0}(m)_{d_v}\prod_{j=1}^{d_v}\frac{f(k_{w_j}-1)}{c_f}\prod_{j=1}^{d_v}c(C_j,k^{(v)}).
+\end{multline}
+\end{proposition}
+
+The right-hand side of~\eqref{eq:rec} involves patterns with fewer vertices, or with the same shape and a smaller
+label sum, so~\eqref{eq:rec} determines $c$ by induction on $(|V(T)|,\sum_uk_u)$ in lexicographic order. For a
+single vertex, \eqref{eq:rec} reads $(1+mf(k)/c_f)c_k=(m/c_f)f(k-1)c_{k-1}+\ind\{k=0\}$, whose solution is
+$c_k=p_k(c_f)$, in agreement with Theorem~\ref{thm:degrees}. For the shape with one arc $u\to w$ and $k_u=0$, it
+reads
+\begin{equation}\label{eq:arc}
+\Bigl(1+\frac m{c_f}\bigl(f(0)+f(k)\bigr)\Bigr)c(0,k)=\frac m{c_f}f(k-1)\bigl(c(0,k-1)+p_{k-1}(c_f)\bigr)\quad(k\ge1),
+\qquad c(0,0)=0,
+\end{equation}
+where $c(0,k)$ is the limiting number, per vertex, of pairs $(u,w)$ joined by at least one arc $u\to w$ with
+$D_u(n)=0$ and $D_w(n)=k$. Since two parallel arcs form a cyclic pattern, it is also the limiting number of such arcs
+per vertex.
+
+Heuristically, and without use in the proofs, the terms of~\eqref{eq:rec} have the following meaning. The left side and the first sum on the right record that
+an embedded vertex of in-degree $k_u$ receives a new arc at rate $mf(k_u)/c_f$ per unit of the time
+$\log n$. The last sum records the copies created by the arrival of a new vertex, which plays the role of the source
+$v$ and must send one of its $m$ arcs to each $w_j$.
+
+
+For the one-arc pattern the solution of~\eqref{eq:rec} has a closed form in terms of the birth process of
+Lemma~\ref{lem:birth}. Let $c(i,k)$ be the limit for the shape with one arc $u\to w$ and labels $k_u=i$, $k_w=k$,
+and put $\theta=c_f/m$.
+
+\begin{proposition}\label{prop:arc}
+For $i\ge0$ and $k\ge1$,
+\begin{equation}\label{eq:arcint}
+c(i,k)=\int_0^\infty\theta e^{-\theta A}\,P_{0i}(A)\sum_{j=0}^{k-1}R_{j+1}(c_f)\,P_{j+1,k}(A)\,dA .
+\end{equation}
+\end{proposition}
+
+In words: the tail $u$ has an exponential age $A$ with rate $\theta$, measured in the time of the birth process,
+and its in-degree is that of $Z$ at time $A$. At the birth of $u$ the head had in-degree $j$ with weight
+$R_{j+1}(c_f)=mf(j)p_j(c_f)/c_f$, the size-biased degree law; these weights have total mass $M(c_f)$, the limiting
+number per vertex of arcs whose head has finite in-degree. After the arc is added, the head grows as the birth
+process started at $j+1$, independently of the tail.
+
+\begin{proof}
+By~\eqref{eq:rec}, with $m/c_f=1/\theta$, the numbers $c(i,k)$ satisfy $c(i,0)=0$ and, for $k\ge1$,
+\[
+\bigl(\theta+f(i)+f(k)\bigr)c(i,k)=f(i-1)c(i-1,k)+f(k-1)c(i,k-1)+\ind\{i=0\}f(k-1)p_{k-1}(c_f),
+\]
+with $f(-1)c(-1,k)=0$: the source $u$ contributes $(m)_1f(k-1)p_{k-1}(c_f)/c_f$ when $i=0$, and $w$ is not a source.
+This recursion determines $c(i,k)$ by induction on $i+k$. Let $I(i,k)$ be the right-hand side of~\eqref{eq:arcint},
+and put $Q_k=\sum_{j<k}R_{j+1}(c_f)P_{j+1,k}$ for $k\ge1$ and $Q_0=0$. Then $0\le Q_k\le M(c_f)$, $Q_k(0)=R_k(c_f)$
+for $k\ge1$, and by~\eqref{eq:forward} $Q_k'=f(k-1)Q_{k-1}-f(k)Q_k$. Let $\phi=P_{0i}Q_k$, which is bounded and
+continuously differentiable with
+$\phi'=(f(i-1)P_{0,i-1}-f(i)P_{0i})Q_k+P_{0i}(f(k-1)Q_{k-1}-f(k)Q_k)$. Integrating by parts,
+\[
+\int_0^\infty\theta e^{-\theta A}\phi'(A)\,dA=-\theta\phi(0)+\theta\int_0^\infty\theta e^{-\theta A}\phi(A)\,dA
+=-\theta\ind\{i=0\}R_k(c_f)+\theta I(i,k),
+\]
+so $(\theta+f(i)+f(k))I(i,k)=f(i-1)I(i-1,k)+f(k-1)I(i,k-1)+\theta\ind\{i=0\}R_k(c_f)$, and $I(i,0)=0$. By the proof
+of Lemma~\ref{lem:M}(4), $f(k-1)p_{k-1}(c_f)=\theta R_k(c_f)$. So $I$ satisfies the same recursion as $c$, and
+$I=c$.
+\end{proof}
+
+Summing~\eqref{eq:arcint} over $k$, and using $\sum_kP_{j+1,k}(A)=1$ and Lemma~\ref{lem:birth}(3), gives
+$\sum_kc(i,k)=M(c_f)p_i(c_f)$. Summing over $i$ gives $\sum_ic(i,k)=J_k=\int_0^\infty\theta e^{-\theta A}Q_k(A)\,dA$.
+The same integration by parts gives $(\theta+f(k))J_k=f(k-1)J_{k-1}+\theta R_k(c_f)$ with $J_0=0$, and $kp_k(c_f)$
+satisfies this recursion because $(\theta+f(k))p_k(c_f)=\theta R_k(c_f)=f(k-1)p_{k-1}(c_f)$; so
+$\sum_ic(i,k)=kp_k(c_f)$. An age description of every pattern, and hence a construction of
+$\mathcal T_f$ for $a>0$, would need the joint law of the ages along longer paths; we do not pursue this.
+
+\subsection{Two counting facts and a scalar lemma}
+
+\begin{lemma}\label{lem:count}
+Let $T$ be a shape and $k\le K$. Then $X_n(T,k)\le n(K+m)^{|V(T)|-1}$, and for every vertex $z$ of
+$G_n$ or $G_{n+1}$ and every $u\in V(T)$ there are at most $(K+m)^{|V(T)|-1}$ injective maps $\varphi$ with
+$\varphi(u)=z$ that satisfy the arc condition and map into vertices of in-degree at most $K$ and out-degree at most
+$m$.
+\end{lemma}
+
+\begin{proof}
+Order $V(T)=\{u_1,\dots,u_{|V(T)|}\}$ with $u_1=u$ so that every $u_i$, $i\ge2$, is adjacent to some earlier $u_j$. Given
+$\varphi(u_1),\dots,\varphi(u_{i-1})$, the image $\varphi(u_i)$ is a neighbour of some $\varphi(u_j)$, which has at most
+$K+m$ neighbours.
+\end{proof}
+
+\begin{lemma}\label{lem:scalar}
+Let $z_n$ be adapted to a filtration $(\cF_n)$ and satisfy
+$z_{n+1}=z_n+\gamma_n(A-Bz_n+\epsilon_n+\zeta_{n+1})$, where $\gamma_n=1/(n+1)$, $A\in\mathbb R$, $B>0$,
+$\epsilon_n\to0$ almost surely, and $\zeta_{n+1}$ are martingale differences with $|\zeta_{n+1}|\le C$. Then
+$z_n\to A/B$ almost surely.
+\end{lemma}
+
+\begin{proof}
+The series $\sum_n\gamma_n\zeta_{n+1}$ converges almost surely, since its partial sums form an $L^2$-bounded
+martingale. Let $\delta_n=\sum_{j\ge n}\gamma_j\zeta_{j+1}$, so $\delta_n\to0$, and put $v_n=z_n-A/B+\delta_n$. Since
+$\delta_n=\gamma_n\zeta_{n+1}+\delta_{n+1}$,
+\[
+v_{n+1}=(1-B\gamma_n)v_n+\gamma_n(\epsilon_n+B\delta_n).
+\]
+Fix $\eps>0$ and take $n_1$ with $B\gamma_n<1$ and $|\epsilon_n+B\delta_n|\le B\eps$ for $n\ge n_1$. Then
+$(|v_{n+1}|-\eps)^+\le(1-B\gamma_n)(|v_n|-\eps)^+$ for $n\ge n_1$, and $\prod_n(1-B\gamma_n)=0$, so
+$\limsup|v_n|\le\eps$.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:patterns}}
+
+All statements below hold on the event of probability one where the conclusions of Theorem~\ref{thm:degrees} hold
+and countably many martingales of the form used in Lemma~\ref{lem:scalar} converge. We prove the convergence of
+$X_n(T,k)/n$, its value $0$ for cyclic patterns, and~\eqref{eq:rec}, by induction on $(|V(T)|,\sum_uk_u)$ for all
+feasible patterns at once. Fix a feasible pattern $(T,k)$, let $K=\max_uk_u$, and assume the
+claims for all patterns that are smaller in this order. Write $X_n=X_n(T,k)$.
+
+\emph{Increments.} An embedding of $(T,k)$ in $G_{n+1}$ either has image in $\{2,\dots,n\}$ (an \emph{old}
+embedding) or contains $n+1$ (a \emph{new} one). Since all arcs of $G_{n+1}$ not in $G_n$ start at $n+1$, an
+injective map into $\{2,\dots,n\}$ satisfies the arc condition in $G_{n+1}$ if and only if it does so in $G_n$. Hence
+the old embeddings in $G_{n+1}$ are the maps $\varphi\in\Emb_n(T,\ell)$, for labellings $\ell\le k$, with
+$\beta_{\varphi(u)}=k_u-\ell_u$ for all $u$. An old embedding can be gained or lost only if its image contains a vertex
+that receives an arc from $n+1$. There are at most $m$ such vertices, and by Lemma~\ref{lem:count} each lies in
+the image of at most $|V(T)|(K+m)^{|V(T)|-1}$ embeddings in $G_n$ and of at most as many in $G_{n+1}$. A new embedding maps
+some $v$ to $n+1$, and there are at most $|V(T)|(K+m)^{|V(T)|-1}$ of them. Hence
+$|X_{n+1}-X_n|\le(2m+1)|V(T)|(K+m)^{|V(T)|-1}$.
+
+\emph{Old embeddings.} By Lemma~\ref{lem:burst} with $A=\varphi(V(T))$ and $L=|V(T)|$, the conditional expectation of the number of
+old embeddings in $G_{n+1}$ is
+\[
+\sum_{\ell\le k}\ \sum_{\varphi\in\Emb_n(T,\ell)}\Pp\bigl(\beta_{\varphi(u)}=k_u-\ell_u\ \forall u\bigm|\cF_n\bigr).
+\]
+For $\ell=k$ the probability is $1-(m/S_n)\sum_uf(k_u)+O(\eps_n/n)$. For $\ell=k-e_u$ it is
+$mf(k_u-1)S_n^{-1}(1+O(\eps_n))$. For $\sum_u(k_u-\ell_u)\ge2$ it is $O(n^{-2})$, and there are finitely many such
+$\ell$, each with $|\Emb_n(T,\ell)|=O(n)$ by Lemma~\ref{lem:count}. Hence
+\begin{equation}\label{eq:old}
+\begin{split}
+&\E[\#\text{old embeddings in }G_{n+1}\mid\cF_n]-X_n\\
+&\qquad=-\frac m{S_n}\sum_uf(k_u)X_n+\frac m{S_n}\sum_{u:\,k_u\ge1}f(k_u-1)X_n(T,k-e_u)+o(1).
+\end{split}
+\end{equation}
+
+\emph{New embeddings.} A new embedding maps some $v$ to $n+1$. Since $n+1$ has in-degree $0$ in $G_{n+1}$, this
+requires $k_v=0$ and that $v$ is a source. Let $w_1,\dots,w_b$ be the distinct out-neighbours of $v$, with
+multiplicities $\mu_j=\mu_T(v,w_j)$, so that $\sum_j\mu_j=d_v\le m$, and let $C_1,\dots,C_{b'}$ be the components of
+$T-v$, where $1\le b'\le b$ if $T$ has more than one vertex. The new embeddings with $v\mapsto n+1$ correspond to the
+injective maps $\chi:V(T)\setminus\{v\}\to\{2,\dots,n\}$ which satisfy the arc condition of $T-v$ in $G_n$ and have
+$\beta_{\chi(w_j)}\ge\mu_j$ for all $j$ and $D_{\chi(u)}(n)+\beta_{\chi(u)}=k_u$ for all $u\ne v$. Every such $\chi$ has
+labels $\ell=(D_{\chi(u)}(n))_u\le k$, and restricted to each component it is an embedding of $(C_i,\ell)$; so the
+number of candidates $\chi$ with given $\ell$ is at most $\prod_iX_n(C_i,\ell)$.
+
+If $T$ is a single vertex, then $k_v=0$ and the new vertex gives exactly one new embedding.
+
+Let $T$ be a tree with more than one vertex. Then $b=b'=d_v$ and $\mu_j=1$. For $\ell=k^{(v)}$, the conditional
+probability that $\beta=1$ on $\{\chi(w_j)\}$ and $\beta=0$ on the other images is, by Lemma~\ref{lem:burst}(2),
+$(m)_{d_v}S_n^{-d_v}\prod_jf(k_{w_j}-1)(1+O(\eps_n))$. All other $\ell$ require $\sum_u(k_u-\ell_u)\ge d_v+1$, have
+probability $O(n^{-d_v-1})$, and have $O(n^{d_v})$ candidates. The number of candidates with $\ell=k^{(v)}$ differs
+from $\prod_jX_n(C_j,k^{(v)})$ by the number of tuples of embeddings of the components whose images meet. If the
+images of $C_i$ and $C_j$ meet, then some vertex of $C_j$ is mapped onto one of the at most $|C_i|$ image vertices
+of $C_i$, and by Lemma~\ref{lem:count} there are $O(1)$ such embeddings of $C_j$ for a given embedding of $C_i$; so
+there are $O(n^{d_v-1})$ such tuples. Hence the expected number of new embeddings with $v\mapsto n+1$ is
+\[
+(m)_{d_v}\prod_{j=1}^{d_v}\frac{f(k_{w_j}-1)\,X_n(C_j,k^{(v)})}{S_n}+o(1).
+\]
+
+Let $T$ be cyclic. By Lemma~\ref{lem:burst}(1), summed over the finitely many admissible values of $\beta$ on the image,
+a candidate $\chi$ is completed with probability $O(n^{-d_v})$, so the expected number of new embeddings with
+$v\mapsto n+1$ is $O(n^{-d_v})\sum_{\ell\le k}\prod_{i=1}^{b'}X_n(C_i,\ell)$. If $b'<d_v$ this is $O(n^{b'-d_v})=o(1)$.
+If $b'=d_v$, then $b'=b=d_v$, all $\mu_j=1$, and each component contains exactly one $w_j$. A cycle of $T$ through
+$v$ would leave $v$ along two different arcs to two different $w_j$ joined in $T-v$, which is impossible. Multiple or antiparallel arcs at $v$ are excluded because $v$ is a source with all
+$\mu_j=1$. So the feature that makes $T$ cyclic lies in some component: some $C_i$ is cyclic, and $X_n(C_i,\ell)/n\to0$ by the induction hypothesis. Since the other factors are $O(n)$,
+the expected number is again $o(1)$.
+
+\emph{Conclusion.} Let $z_n=X_n/n$, so $z_{n+1}-z_n=\gamma_n(X_{n+1}-X_n-z_n)$, and $z_n\le(K+m)^{|V(T)|-1}$. By the
+induction hypothesis and Theorem~\ref{thm:degrees}, $X_n(T,k-e_u)/n$ and $X_n(C_j,k^{(v)})/n$ converge to their
+$c$-values and $S_n/n\to c_f$. Combining~\eqref{eq:old} with the new embeddings,
+\[
+\E[X_{n+1}-X_n\mid\cF_n]-z_n=\mathsf A-\mathsf Bz_n+\epsilon_n,\qquad \mathsf B=1+\frac m{c_f}\sum_uf(k_u),\qquad
+\epsilon_n\to0,
+\]
+where $\mathsf A$ is the right-hand side of~\eqref{eq:rec} for a tree, and $\mathsf A=0$ for a cyclic $T$ (the patterns
+$(T,k-e_u)$ are then cyclic with a smaller label sum). Lemma~\ref{lem:scalar}, with
+$\zeta_{n+1}=X_{n+1}-X_n-\E[X_{n+1}-X_n\mid\cF_n]$, gives $z_n\to\mathsf A/\mathsf B$. \qed
+
+\section{Balls}\label{sec:balls}
+
+\subsection{Tightness}
+
+For $r\ge0$ and $K\ge0$ let $\Bad_n(r,K)$ be the set of $o\in[n]$ within distance $r$ of some vertex of
+in-degree larger than $K$ in $G_n$. If $o\notin\Bad_n(r,K)$, then every vertex at distance less than $r$ from $o$ has
+at most $K+m$ neighbours, so $|B_r(G_n,o)|\le(K+m+1)^r$.
+
+\begin{lemma}\label{lem:tight}
+If $M(ma)\ge m$, then almost surely, for every $r$,
+\[
+\lim_{K\to\infty}\limsup_{n\to\infty}\frac{|\Bad_n(r,K)|}n=0.
+\]
+\end{lemma}
+
+\begin{proof}
+By Theorem~\ref{thm:degrees}(3), $\nu_n(K)=\frac1n\sum_iD_i(n)\ind\{D_i(n)>K\}$ converges to
+$\nu(K)=m-\sum_{k\le K}kp_k(c_f)$, and $\nu(K)\to0$ as $K\to\infty$ because $\sum_kkp_k(c_f)=M(c_f)=m$. For
+$A\subseteq[n]$ let $\mathcal N(A)$ be the set of vertices at distance at most one from $A$. For every $K'$,
+\[
+|\mathcal N(A)|\le|A|+\sum_{i\in A}(D_i(n)+m)\le(1+m+K')|A|+n\nu_n(K').
+\]
+Let $\psi(\alpha)=\inf_{K'}\bigl((1+m+K')\alpha+\nu(K')\bigr)$. Then $\psi$ is nondecreasing and $\psi(\alpha)\to0$ as
+$\alpha\downarrow0$: given $\eps>0$, take $K'$ with $\nu(K')<\eps/2$ and then $\alpha<\eps/(2(1+m+K'))$. If sets
+$A_n\subseteq[n]$ satisfy $\limsup|A_n|/n\le\alpha$, then for every fixed $K'$,
+$\limsup|\mathcal N(A_n)|/n\le(1+m+K')\alpha+\nu(K')$, so $\limsup|\mathcal N(A_n)|/n\le\psi(\alpha)$. The set
+$\{i:\ D_i(n)>K\}$ has at most $mn/(K+1)$ elements, and $\Bad_n(r,K)$ is obtained from it by applying $\mathcal N$
+$r$ times. Hence $\limsup_n|\Bad_n(r,K)|/n\le\psi^{\circ r}(m/(K+1))$, which tends to $0$ as $K\to\infty$.
+\end{proof}
+
+\subsection{Balls and patterns}
+
+Let $(T,\rho)$ be an admissible tree of radius $r$ and $K\ge\max_u\deg^-_T(u)$. For $k\in\mathcal K(T)$ we regard
+$(T,k)$ as a pattern. For distinct $u,w\in\partial T$ let $T^{+uw}$ be the cyclic shape obtained by adding an arc from
+$u$ to $w$.
+
+\begin{lemma}\label{lem:balls}
+For every $n$,
+\begin{multline*}
+0\le\sum_{k\in\mathcal K(T),\,k\le K}X_n(T,k)\\
+{}-|\Aut(T,\rho)|\cdot\#\{o\notin\Bad_n(r,K):\ 1\notin B_r(G_n,o),\ B_r(G_n,o)\cong(T,\rho)\}\\
+\le\sum_{k\in\mathcal K(T),\,k\le K}\ \sum_{u\ne w\in\partial T}X_n(T^{+uw},k),
+\end{multline*}
+and the number of $o\notin\Bad_n(r,K)$ with $1\in B_r(G_n,o)$ is at most $(K+m+1)^r$.
+\end{lemma}
+
+\begin{proof}
+Let $\varphi\in\Emb_n(T,k)$ with $k\in\mathcal K(T)$ and $k\le K$, and let $o=\varphi(\rho)$. Let $u\in V(T)$ be at
+distance less than $r$ from $\rho$. Then $\varphi(u)$ has in-degree $\deg^-_T(u)$ and out-degree $m=\deg^+_T(u)$ in
+$G_n$. Since $T$ has no multiple arcs and $\varphi$ is injective, the arcs of $T$ at $u$ are mapped to distinct arcs at
+$\varphi(u)$, and so they account for all arcs at $\varphi(u)$. By induction on the distance, every vertex within
+distance $r$ of $o$ in $G_n$ is the image of a vertex within the same distance of $\rho$ in $T$. Conversely
+$\varphi(V(T))$ lies within distance $r$ of $o$. So $\varphi(V(T))$ is the vertex set of $B_r(G_n,o)$; its vertices
+have in-degrees $k_u\le K$, so $o\notin\Bad_n(r,K)$, and $1$ is not among them. The arcs of $B_r(G_n,o)$ at the
+images of interior vertices are exactly the images of arcs of $T$. Two vertices of $\partial T$ are never adjacent in
+$T$, since their distances from $\rho$ are equal. Hence $\varphi$ is an isomorphism of $(T,\rho)$ onto
+$B_r(G_n,o)$ unless $G_n$ has an arc between the images of two vertices of $\partial T$, in which case $\varphi$ is an
+embedding of some $(T^{+uw},k)$. Conversely, if $o\notin\Bad_n(r,K)$, $1\notin B_r(G_n,o)$ and
+$B_r(G_n,o)\cong(T,\rho)$, then each of the $|\Aut(T,\rho)|$ isomorphisms is an embedding of $(T,k)$, where $k$ is
+the vector of in-degrees, which lies in $\mathcal K(T)$ and is at most $K$. This proves the displayed inequalities.
+If $o\notin\Bad_n(r,K)$ and $1$ is within distance $r$ of $o$, then every vertex on a shortest path from $1$ to $o$ has
+at most $K+m$ neighbours; so there are at most $\sum_{j\le r}(K+m)^j\le(K+m+1)^r$ such $o$.
+\end{proof}
+
+\begin{lemma}\label{lem:cycles}
+For every $r$ and $K$, almost surely
+\[
+\frac1n\#\{o\notin\Bad_n(r,K):\ 1\notin B_r(G_n,o),\ B_r(G_n,o)\text{ is not a tree}\}\to0.
+\]
+\end{lemma}
+
+\begin{proof}
+If $B_r(G_n,o)$ is not a tree, its underlying multigraph contains a cycle $\Gamma$, possibly of length two. Let
+$W$ consist of $\Gamma$ and a shortest path from $o$ to $\Gamma$, with the arcs they use and the in-degrees in $G_n$
+as labels. Then $W$ is a connected cyclic pattern with at most $(K+m+1)^r$ vertices, labels at most $K$ and arc
+multiplicities at most $m$, and the identity map is an embedding of $W$ whose image contains $o$. There are
+finitely many such patterns, and by Proposition~\ref{prop:patterns} each has $X_n/n\to0$. So the number of such $o$
+is at most $\sum_W|V(W)|X_n(W)=o(n)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:local}(1)}
+
+Assume $M(ma)\ge m$. Fix $r\ge0$, and for a rooted multigraph $(\Gamma,\rho)$ let
+$\Phi_n(\Gamma)=\frac1n\#\{o\in[n]:\ B_r(G_n,o)\cong(\Gamma,\rho)\}$. For an admissible tree $(T,\rho)$ of radius $r$ let
+$Q_K(T)=|\Aut(T,\rho)|^{-1}\sum_{k\in\mathcal K(T),\,k\le K}c(T,k)$, which is nondecreasing in $K$ with limit equal
+to the right-hand side of~\eqref{eq:ball}, $Q_\infty(T)$. By Lemma~\ref{lem:balls} and
+Proposition~\ref{prop:patterns}, for $K\ge\max_u\deg^-_T(u)$,
+\[
+\limsup_n\bigl|\Phi_n(T)-Q_K(T)\bigr|\le\limsup_n\frac{|\Bad_n(r,K)|}n,
+\]
+and by Lemma~\ref{lem:tight} the right side tends to $0$ as $K\to\infty$. Hence $\Phi_n(T)\to Q_\infty(T)$ almost
+surely. If $o\notin\Bad_n(r,K)$, $1\notin B_r(G_n,o)$ and $B_r(G_n,o)$ is a tree, then $B_r(G_n,o)$ is an admissible
+tree of radius $r$ with at most $(K+m+1)^r$ vertices, since every vertex other than $1$ has out-degree $m$. Let
+$\mathfrak T_{r,K}$ be the finite set of isomorphism classes of such trees. By Lemmas~\ref{lem:balls}
+and~\ref{lem:cycles},
+\[
+\sum_{T\in\mathfrak T_{r,K}}Q_\infty(T)=\lim_n\sum_{T\in\mathfrak T_{r,K}}\Phi_n(T)\ge1-\limsup_n\frac{|\Bad_n(r,K)|}n,
+\]
+and $\limsup_n\Phi_n(\Gamma)\le\limsup_n|\Bad_n(r,K)|/n$ for every $(\Gamma,\rho)$ that is not an admissible tree
+of radius $r$. Letting $K\to\infty$, $\Phi_n(\Gamma)\to0$ for such $(\Gamma,\rho)$, and since $\sum_T\Phi_n(T)\le1$ gives $\sum_TQ_\infty(T)\le1$ by Fatou's lemma,
+$\mu_r(T)=Q_\infty(T)$ defines a probability measure on the countable set $\mathfrak T_r$ of
+isomorphism classes of admissible trees of radius $r$, and $\Phi_n(\Gamma)\to\mu_r(\Gamma)$ for every $(\Gamma,\rho)$,
+with $\mu_r(\Gamma)=0$ if $\Gamma\notin\mathfrak T_r$.
+
+\emph{Consistency.} If $T'\in\mathfrak T_{r+1}$ then $B_r(T')\in\mathfrak T_r$. For every $n$ and $T\in\mathfrak T_r$,
+$\Phi_n(T)$ is the sum of the radius-$(r+1)$ frequencies of all $\Gamma$ with $B_r(\Gamma)\cong T$. By Fatou's lemma
+$\mu_r(T)\ge\sum_{T'\in\mathfrak T_{r+1}:\,B_r(T')\cong T}\mu_{r+1}(T')$, and since both sides sum to $1$ over $T$,
+equality holds for every $T$.
+
+\emph{The limiting tree.} By the Ionescu-Tulcea theorem there are random elements $T_0,T_1,\dots$ with
+$T_r\in\mathfrak T_r$, $T_r$ of law $\mu_r$, and $B_r(T_{r+1})\cong T_r$: given $T_r=T$, choose $T_{r+1}=T'$ with
+probability $\mu_{r+1}(T')/\mu_r(T)$ among the $T'$ with $B_r(T')\cong T$. Fix a representative for every class and,
+by a fixed rule, a root-preserving isomorphism of $T_r$ onto $B_r(T_{r+1})$; the increasing union of the $T_r$ along
+these maps is a rooted, locally finite directed tree $(\mathcal T_f,o)$ with $B_r(\mathcal T_f,o)\cong T_r$ for every
+$r$. This gives local almost sure convergence and~\eqref{eq:ball}.
+
+\emph{Properties.} A vertex of $\mathcal T_f$ at distance $j$ from $o$ is interior in $T_r$ for $r>j$, so it has
+out-degree $m\ge1$. Following out-arcs from $o$ never returns to the previous vertex, because $\mathcal T_f$ has no
+antiparallel arcs, and a non-backtracking walk in a tree visits distinct vertices; so $\mathcal T_f$ is infinite. The
+in-degree of the root of $B_1(G_n,o)$ is $D_o(n)$. Hence, by Fatou's lemma as in the consistency step, the
+probability that $o$ has in-degree $k$ is at most $\lim_ny_k(n)=p_k(c_f)$; both sides sum to $1$ over $k$, so the law
+is $p(c_f)$. \qed
+
+\begin{remark}\label{rem:nontightpatterns}
+Proposition~\ref{prop:patterns} does not assume $M(ma)\ge m$. When $M(ma)<m$, all pattern frequencies still
+converge, and Lemma~\ref{lem:balls} gives $\liminf_n\Phi_n(T)\ge Q_\infty(T)$ for every admissible tree; only the
+tightness of Lemma~\ref{lem:tight} is lost.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thm:local}(2)}
+
+Assume $M(ma)<m$, so $c_f=ma$ and $\sum_kkp_k(c_f)=M(ma)$. Put $d_*=m-M(ma)>0$, fix $L$, and let $K=mL$. By
+Theorem~\ref{thm:degrees}(3), the number of arcs of $G_n$ whose head has in-degree larger than $K$ is
+$\sum_iD_i(n)\ind\{D_i(n)>K\}\ge(d_*-o(1))n$. Every vertex is the tail of at most $m$ arcs, so at least
+$(d_*/m-o(1))n$ vertices $o$ send an arc to a vertex $z$ of in-degree larger than $K$. Every in-neighbour of $z$ is at
+distance at most two from $o$, and each sends at most $m$ arcs to $z$; so $z$ has at least $(K+1)/m>L$ in-neighbours,
+and $|B_2(G_n,o)|>L$. This proves~\eqref{eq:nontight}.
+
+Suppose $G_n$ converged locally in probability to a random rooted graph $(\mathcal G,o)$ with finite balls, in the sense that the frequencies in~\eqref{eq:localconv} converge in probability. Given
+$\eps>0$, choose $L$ and a finite set $\mathcal S$ of rooted multigraphs of radius two with at most $L$ vertices each
+such that
+$\Pp(B_2(\mathcal G,o)\in\mathcal S)>1-\eps$. The frequency of $\{o:\ B_2(G_n,o)\in\mathcal S\}$ converges in probability
+to this probability, so the frequency of $\{o:\ |B_2(G_n,o)|>L\}$ is at most $\eps+o(1)$ with probability tending to
+one. For $\eps<1-M(ma)/m$ this contradicts~\eqref{eq:nontight}. Almost sure local convergence implies local
+convergence in probability. \qed
+
+\section{Examples}\label{sec:examples}
+
+\begin{corollary}\label{cor:suff}
+If $a=0$, or if $a>0$ and~\eqref{eq:suff} holds, then $M(ma)=\infty$; hence $M(c_f)=m$ and Theorem~\ref{thm:local}(1)
+applies.
+\end{corollary}
+
+\begin{proof}
+For $a=0$, $M(0)=\infty$. Let $a>0$ and take $i_0\ge1$ with $f(i)\ge ai/2$ for $i\ge i_0$. For such $i$,
+\[
+\frac a{f(i)}=\frac1i+\frac{ai-f(i)}{if(i)}\le\frac1i+\frac{2(ai-f(i))^+}{ai^2}.
+\]
+The factors of $R_k(ma)$ are $(1+a/f(i))^{-1}\ge e^{-a/f(i)}$, so by~\eqref{eq:suff}
+\[
+R_k(ma)\ge R_{i_0}(ma)\exp\Bigl(-\sum_{i_0\le i<k}\frac a{f(i)}\Bigr)\ge \frac{c'}k
+\]
+for some $c'>0$, and $M(ma)=\infty$.
+\end{proof}
+
+In particular the affine case $f(k)=ak+b$, $a>0$, has $M(ma)=\infty$, and Theorem~\ref{thm:local}(1) applies. In
+that case the limit is the P\'olya point tree (Remark~\ref{rem:affine}).
+
+\begin{remark}\label{rem:sub}
+Let $f$ satisfy the assumptions of~\cite{Sh}: $m\ge2$, convention (U), $\inf f>0$, bounded increments and $a=0$.
+Then $c_f$ is the constant of~\cite[Theorem~1]{Sh}, and almost sure local convergence implies local convergence in
+probability, whose limit is unique in law. So $(\mathcal T_f,o)$ has the law of the tree of~\cite[Theorem~1]{Sh}, and
+the explicit ball probabilities of~\cite{Sh} equal the right-hand side of~\eqref{eq:ball}.
+\end{remark}
+
+The following functions show that all three cases occur. Let $H_j=\sum_{i=1}^j1/i$ be the harmonic numbers.
+
+\begin{proposition}\label{prop:examples}
+Let $m=2$ and $\ell\in\{1,2,3\}$, and define
+\[
+f_\ell(0)=\frac{12\ell}{137-12\ell},\qquad f_\ell(j)=\frac{(j+4)H_{j+3}}{H_{j+3}+2+1/(j+4)}\quad(j\ge1).
+\]
+Then $f_\ell>0$, $f_\ell(j)/j\to1$, so $a=1$ and $ma=2$, and $M(2)=\ell$. Consequently:
+\begin{enumerate}
+\item for $\ell=1$, $c_f=2$, and Theorem~\ref{thm:local}(2) applies with $1-M(ma)/m=1/2$;
+\item for $\ell=2$, $c_f=ma=2$ and $M(c_f)=m$, and Theorem~\ref{thm:local}(1) applies;
+\item for $\ell=3$, $c_f>2$ is the root of $M(c_f)=2$, and Theorem~\ref{thm:local}(1) applies.
+\end{enumerate}
+The three functions agree at every $j\ge1$.
+\end{proposition}
+
+\begin{proof}
+Positivity is clear, since $12\ell<137$. Put $u_0=1$ and, for $j\ge1$,
+\[
+u_j=\ell H_4\Bigl(\frac1{H_{j+3}}-\frac1{H_{j+4}}\Bigr)=\frac{\ell H_4}{(j+4)H_{j+3}H_{j+4}} ,
+\]
+which is positive and strictly decreasing in $j\ge1$. Since $H_5=137/60$, $u_1=\ell/(5H_5)=12\ell/137<1$. We claim that
+$f_\ell(j)=u_{j+1}/(u_j-u_{j+1})$ for all $j\ge0$. For $j=0$ this is $(12\ell/137)/(1-12\ell/137)$. For $j\ge1$ write $h=j+3$;
+then
+\[
+\frac{u_j}{u_{j+1}}=\frac{(h+2)H_{h+2}}{(h+1)H_h},\qquad
+(h+2)H_{h+2}-(h+1)H_h=H_h+\frac{h+2}{h+1}+1=H_h+2+\frac1{h+1},
+\]
+so $u_j/u_{j+1}-1=(H_h+2+1/(h+1))/((h+1)H_h)$, which is $1/f_\ell(j)$. Since $H_h\to\infty$, $f_\ell(j)/j\to1$.
+With $m=2$ and $a=1$ the factors of $R_k(ma)=R_k(2)$ are $f_\ell(i)/(1+f_\ell(i))=u_{i+1}/u_i$, so $R_k(2)=u_k$, and by
+telescoping $M(2)=\sum_{k\ge1}u_k=\ell H_4/H_4=\ell$. The consequences follow from~\eqref{eq:cf} and
+Theorem~\ref{thm:local}.
+\end{proof}
+
+For $\ell=3$ a numerical computation of $M$, with partial sums up to $10^7$ and an asymptotic estimate of the
+tail, gives $c_f\approx2.142$; this value is not used anywhere.
+
+So the attractiveness $f(0)$ of a vertex that has not yet received an edge alone decides whether the limit is
+locally finite. The functions $f_\ell$ satisfy $f_\ell(j)=j(1-2/\log j+o(1/\log j))$, so~\eqref{eq:suff} fails, as it
+must.
+
+\begin{remark}[The affine case]\label{rem:affine}
+Since the model depends on $f$ only up to a constant factor, let $f(k)=k+\beta$ with $\beta>0$, and put
+$\delta=\beta-m>-m$.
+
+\emph{Dictionary.} For $\beta\ge m$ put $u=(\beta-m)/(2m)$ and $\alpha=u/(1+u)\in[0,1)$. Berger, Borgs, Chayes and
+Saberi~\cite[Section~2.1]{BBCS} take for $G_2$, as we do, two vertices joined by $m$ edges, and let the new vertex $n$
+choose $m$ older vertices $w_1,\dots,w_m$, with repetitions allowed, which give multiple edges; the new vertex is not
+eligible and there are no loops. In their sequential version $w_i$ is uniform with probability $\tilde\alpha$ and
+otherwise proportional to the current degree $\deg'(k)$, which counts the edges already sent by $n$, with an
+explicit $\tilde\alpha=\alpha+O(1/n)$; by~\cite[(6)]{BBCS} this chooses $k$ with probability proportional to
+$\deg'(k)+2mu$. The degree of a vertex $k\ge2$ is its in-degree plus $m$, and the degree of vertex $1$ is its
+in-degree. So the sequential version is our model under~(U) for the rule $\tilde f(d)=d+2mu$ of the total degree of
+Remark~\ref{rem:total} ($\tilde f(d)$ for $d<m$ never affects the law, because the only total degree below $m$ is that of
+vertex $1$ at the first birth, when vertex $1$ is the only candidate; so $\tilde f$ may be taken positive there, as
+Remark~\ref{rem:total} requires, which matters when $u=0$), that is, for $f(k)=k+m+2mu=k+\beta$. Their
+independent version chooses $w_1,\dots,w_m$ independently with weights $\deg(k)+2mu(n-2)/(n-1)$; the additive
+constant depends on $n$, so it is not literally our~(F), except for $u=0$, that is $\beta=m$, when it is our model
+under~(F) with $\tilde f(d)=d$. Their conditional version forbids repetitions and is not
+covered here. For every $\beta>0$, model~(D) of Garavaglia, Hazra, van der Hofstad and Ray~\cite[Section~1.2]{GHHR},
+with fixed out-degree $m$, initial graph $G_0$ consisting of two vertices joined by $m$ edges, so that $a_1=a_2=m$ and
+$G_0$ is our $G_2$, and their parameter $\delta=\beta-m$, attaches the edges of
+a new vertex one by one with probability proportional to the current degree plus $\delta$, excluding the new
+vertex; it is our model under~(U) with $\tilde f(d)=d+\delta$ ($\tilde f(d)$ for $d<m$, which is not positive for
+$d\le-\delta$ when $\beta\le m$, never affects the law, because from $G_2$ on every total degree is at least $m$ and before that vertex $1$ is the
+only candidate, so $\tilde f$ may be taken positive there, as Remark~\ref{rem:total} requires), and it is also the model with out-degree $m$, no
+self-loops and intermediate degree updates of the finite-graph P\'olya representation in~\cite[Section~8,
+Theorem~20]{Aletti}. Their model~(E) attaches the edges independently with
+the degrees before the birth; it is our model under~(F), with the same remark on $\tilde f(d)$ for $d<m$.
+
+\emph{Constants.} We have $S_n=\sum_i(D_i(n)+\beta)=m(n-1)+\beta n$, so $c_f=m+\beta$ and $\theta=c_f/m=1+\beta/m$.
+For $s=d/m>1$, $R_k(d)=\prod_{j<k}(j+\beta)/(j+\beta+s)$ satisfies $(s-1)R_{k+1}=(k+\beta)R_k-(k+1+\beta)R_{k+1}$ and
+$R_k(d)\sim Ck^{-s}$; summing over $k\ge0$ gives $M(d)=\beta/(s-1)$, so $M(c_f)=m$. For $s=1$, $R_k=\beta/(k+\beta)$, so $M(m)=\infty$.
+The pure birth process with rates $j+r$, $r>0$, started at $0$ has $\Pp(Z_t=j)=\mathrm{NB}_{r,t}(j)$, where
+$\mathrm{NB}_{r,t}(j)=\frac{\Gamma(j+r)}{\Gamma(r)\,j!}e^{-rt}(1-e^{-t})^j$ is the law of a Poisson variable with random mean
+$\gamma(e^t-1)$, $\gamma$ a Gamma variable with shape $r$ and scale $1$. By~\eqref{eq:pk} and
+Lemma~\ref{lem:birth}, $p(c_f)$ is the mixture of $\mathrm{NB}_{\beta,A}$ over $A$ exponential with rate $\theta$.
+
+\emph{The limit.} By Theorem~\ref{thm:local}(1) and Remark~\ref{rem:total}, $G_n$ converges locally almost surely to
+$\mathcal T_f$ under both conventions. The hypotheses of~\cite[Theorem~1.5]{GHHR} hold: the out-degree $m$ is
+constant, so it has a finite $p$-th moment for every $p>1$; $\delta>-m$; and any initial graph on two vertices is
+allowed~\cite[Observation~4 after Theorem~1.5]{GHHR}. So models~(D) and~(E) with these parameters converge
+vertex-marked locally in probability to the P\'olya point tree with parameters $m$ and $\delta$, with vertex $i$
+marked by $i/n$~\cite[Observation~3 after Theorem~1.5]{GHHR} and the nodes of the limit marked by their ages.
+The balls in~\cite{GHHR} are undirected and do not record multiplicities~\cite[(1.9)--(1.10)]{GHHR}, and two
+facts relate them to ours. First, since $\mathcal T_f$ is a tree without multiple edges and the limits
+in~\eqref{eq:localconv} sum to $1$ over the finite trees, the frequency of the vertices of $G_n$ whose ball of
+radius $r$ is not a tree, for instance because it contains a multiple arc, tends to $0$ almost surely; a ball that is a tree is
+determined by its underlying simple graph and the orientations of its edges. Second, each arc of $G_n$ points from
+the endpoint with the larger mark to the one with the smaller mark, and adjacent nodes of the P\'olya point tree
+have almost surely distinct ages: the ages of the younger children of a node are the points of a Poisson process
+with a density, conditionally on the age and strength of the node, and the age of each of its older children is its own age times an independent power of a uniform
+variable. Hence, for every finite rooted directed
+tree $(T,\rho)$, the set of marked balls isomorphic to the underlying tree of $(T,\rho)$ whose edges, each oriented
+from the larger to the smaller mark, give $(T,\rho)$ is a continuity set of the limiting marked law, and the
+portmanteau theorem, applied to the empirical neighbourhood laws, whose weak convergence in probability is
+equivalent to convergence in the sense of~\cite[Definition~1.3]{GHHR} (see~\cite[Chapter~2]{vdH2}), turns the
+vertex-marked convergence in probability into convergence in probability of the
+frequency of $(T,\rho)$. The frequency of every finite ball has only one limit in probability, so
+$\mathcal T_f$ is the P\'olya point tree with each edge oriented from the younger to the older node, that is,
+from each node to its children of type O (type L in~\cite{BBCS}) and from each child of type Y (type R) to its
+parent. For $\beta\ge m$, $m\ge2$ and convention~(U), and for $\beta=m$, $m\ge2$ also under~(F),
+\cite[Theorem~2.2]{BBCS} gives the same identification without the orientation, as a weak local limit in the sense
+of~\cite[Definition~2.1]{BBCS}, that is, for the expected frequencies of the balls.
+
+\emph{A direct check of~\eqref{eq:arcint}.} The degree law and the one-arc formula~\eqref{eq:arcint} can be compared
+with the construction of the tree directly. In~\cite[Section~1.4]{GHHR} the root has a uniform age $U$ in $[0,1]$
+and a strength $\Gamma_\varnothing$ with shape $m+\delta=\beta$; its younger neighbours form a Poisson process on $[U,1]$ with
+intensity $(1-\chi)\Gamma_\varnothing x^{-\chi}U^{\chi-1}$, where $\chi=(m+\delta)/(2m+\delta)=\beta/(m+\beta)$; and it has $m$
+older neighbours of type O, with ages $V_i^{1/\chi}U$ for independent uniform $V_i$ and independent strengths $\Gamma_i'$
+with shape $\beta+1$. Put $A=(1-\chi)\log(1/U)$, which is exponential with rate $1/(1-\chi)=\theta$. The in-degree of the
+root is Poisson with mean $\Gamma_\varnothing(U^{\chi-1}-1)=\Gamma_\varnothing(e^A-1)$, so its law is the mixture of $\mathrm{NB}_{\beta,A}$, which
+is $p(c_f)$. An older neighbour has $A+E$ in place of $A$, where $E=\frac{1-\chi}\chi\log(1/V_1)$ is exponential
+with rate $\beta/m$, and its in-degree is $1$, for the arc from the root, plus a Poisson variable with mean
+$\Gamma_1'(e^{A+E}-1)$; so, given $A$ and $E$, it equals $1$ plus a variable with law $\mathrm{NB}_{\beta+1,A+E}$, independently of the
+in-degree of the root. Hence the expected number of arcs from the root to an older neighbour, with in-degree $i$
+at the root and $k$ at the neighbour, is
+$m\int_0^\infty\theta e^{-\theta A}\mathrm{NB}_{\beta,A}(i)\int_0^\infty\frac\beta me^{-\beta E/m}\mathrm{NB}_{\beta+1,A+E}(k-1)\,dE\,dA$.
+On the other side, $R_{j+1}(c_f)=f(j)p_j(c_f)/\theta=\int_0^\infty e^{-\theta E}f(j)\mathrm{NB}_{\beta,E}(j)\,dE$ and
+$f(j)\mathrm{NB}_{\beta,E}(j)=\beta e^E\mathrm{NB}_{\beta+1,E}(j)$; moreover $Z-1$ started at $j+1$ is the birth process with rates
+$j+\beta+1$ started at $j$, so $\sum_j\mathrm{NB}_{\beta+1,E}(j)P_{j+1,k}(A)=\mathrm{NB}_{\beta+1,E+A}(k-1)$. Since
+$e^{-\theta E}\beta e^E=m\cdot\frac\beta me^{-\beta E/m}$, the sum in~\eqref{eq:arcint} is
+$m\int_0^\infty\frac\beta me^{-\beta E/m}\mathrm{NB}_{\beta+1,A+E}(k-1)\,dE$, and~\eqref{eq:arcint} equals this expected number.
+So the solution of~\eqref{eq:rec} for one arc is the frequency of an arc from the root to an older neighbour in the
+P\'olya point tree, with the in-degrees of both ends, as it must be.
+\end{remark}
+
+\section{Simulations}\label{sec:sim}
+
+We simulated the process with $m=2$, $n=10^6$ and $f(k)=k+\sqrt{k+1}$, for which $a=1$ and $f(k)-k\to\infty$; by
+Corollary~\ref{cor:suff}, $M(2)=\infty$ and $c_f$ is the root of $M(c_f)=2$. The endpoints are sampled exactly, by
+proposing a vertex with probability proportional to one plus its in-degree and accepting it with probability
+$f(D)/(\frac54(D+1))$; note that $\max_kf(k)/(k+1)=5/4$. The limits were computed from~\eqref{eq:Rk},
+\eqref{eq:pk} and~\eqref{eq:arc}, with $M$ summed up to $k=4\times10^6$ plus a power-law estimate of the tail; this
+gives $c_f=3.4158$. Table~\ref{tab:sim} compares the limits with two runs under each convention. The quantity
+$\sum_{k\le K}kN_k(n)/n$ approaches $m=2$ slowly as $K$ grows, because $p_k(c_f)$ decays like a power of $k$; the
+table compares its finite-$K$ values with the limits $\sum_{k\le K}kp_k(c_f)$ of Theorem~\ref{thm:degrees}(3).
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lccccc}
+\toprule
+ & limit & (U), run 1 & (U), run 2 & (F), run 3 & (F), run 4\\
+\midrule
+$S_n/n$ & 3.41584 & 3.41596 & 3.41598 & 3.41557 & 3.41593\\
+$p_0$ & 0.63071 & 0.63103 & 0.63095 & 0.63079 & 0.63020\\
+$p_1$ & 0.15301 & 0.15264 & 0.15242 & 0.15335 & 0.15369\\
+$p_2$ & 0.06790 & 0.06803 & 0.06811 & 0.06785 & 0.06765\\
+$p_3$ & 0.03778 & 0.03759 & 0.03785 & 0.03743 & 0.03777\\
+$p_4$ & 0.02378 & 0.02388 & 0.02383 & 0.02387 & 0.02385\\
+$c(0,1)$ & 0.12313 & 0.12307 & 0.12271 & 0.12339 & 0.12372\\
+$c(0,2)$ & 0.10352 & 0.10373 & 0.10391 & 0.10337 & 0.10297\\
+$c(0,3)$ & 0.08300 & 0.08261 & 0.08321 & 0.08225 & 0.08278\\
+$\sum_{k\le10}kp_k$ & 0.8548 & 0.8527 & 0.8560 & 0.8538 & 0.8556\\
+$\sum_{k\le100}kp_k$ & 1.6260 & 1.6275 & 1.6230 & 1.6286 & 1.6291\\
+$\sum_{k\le1000}kp_k$ & 1.9128 & 1.9136 & 1.9165 & 1.9087 & 1.9043\\
+\bottomrule
+\end{tabular}
+\caption{Limits from Theorem~\ref{thm:degrees} and~\eqref{eq:arc}, and simulated values, for $f(k)=k+\sqrt{k+1}$,
+$m=2$, $n=10^6$. For the runs, $p_k$ stands for $N_k(n)/n$ and $c(0,k)$ for the number of pairs $(u,w)$ with an arc
+$u\to w$, $D_u(n)=0$ and $D_w(n)=k$, divided by $n$.}\label{tab:sim}
+\end{table}
+
+A proportion $p$ measured on $10^6$ vertices has standard deviation about $\sqrt{p(1-p)}\times10^{-3}$ if the vertices
+are treated as independent, which is $3.6\times10^{-4}$ for $p_1$; this is only a heuristic scale. In the rows for
+$p_k$ the simulated values differ from the limits by at most $1.9$ such standard deviations, and in the rows for
+$c(0,k)$ by at most $2.7$ (for $c(0,3)$ in run~3). The truncated first moments fluctuate more, because $p_k(c_f)$
+has a power tail: for $K=1000$ the largest difference is $8.5\times10^{-3}$ (run~4).
+The largest in-degree divided by $n$ was between $0.0145$ and $0.021$ in the four runs.
+
+The simulations test Theorem~\ref{thm:degrees} and the recursion~\eqref{eq:rec}, through the one-arc pattern; they
+do not test the dichotomy of Theorem~\ref{thm:local}. For the functions of Proposition~\ref{prop:examples},
+$f_\ell(j)/j$ tends to $1$ only logarithmically, and simulations at $n=10^6$ cannot decide whether the balls are
+tight in these examples.
+
+\section*{Code and data availability}
+The script \texttt{code/simulate.py} in the repository
+\url{https://github.com/yspennstate/linear-attachment-local-limit} simulates the process for $f(k)=k+\sqrt{k+1}$
+under either convention and computes the limits of Theorem~\ref{thm:degrees} and~\eqref{eq:arc}. The outputs of the
+four runs of Table~\ref{tab:sim} are in \texttt{data/}. The script needs Python~3 and NumPy, runs in one process
+and one thread, and takes about ten seconds for $n=10^6$.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI agents,
+Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain
+framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and
+methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain
+and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the
+Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+A Codex agent (OpenAI) proposed Theorems~\ref{thm:degrees} and~\ref{thm:local},
+Proposition~\ref{prop:examples} and their proofs, stated the reduction of total-degree rules in
+Remark~\ref{rem:total}, and noted the sublinear and eventually affine cases of Corollary~\ref{cor:suff}. Claude
+agents (Anthropic) checked the argument independently and found numerically the age formula~\eqref{eq:arcint}
+for the one-arc pattern; wrote the proofs out in full, including the argument of Proposition~\ref{prop:entire}
+and the proof of Remark~\ref{rem:total}; stated and proved Corollary~\ref{cor:suff}; proved Proposition~\ref{prop:arc}; made the
+comparison with the P\'olya point tree in Remark~\ref{rem:affine}; wrote and ran the simulations; and wrote the
+paper. The author chose the line of problems and directed the work,
+and is responsible for every mathematical claim in the paper, for any remaining error, and for decisions concerning
+its dissemination.
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+
+\begin{longtable}{p{0.24\linewidth}p{0.68\linewidth}}
+\toprule
+$m$, $f$, $a$ & out-degree, attachment function, $a=\lim f(k)/k$~\eqref{eq:a}\\
+(U), (F) & in-degrees updated after every edge, or frozen during a birth\\
+$G_n$, $[n]$, $D_i(n)$ & the graph, its vertex set, the in-degree of $i$\\
+$S_n$, $N_k(n)$, $y_n$ & total weight, number of vertices of in-degree $k$, $(N_k(n)/n)_k$\\
+$R_k(d)$, $M(d)$, $p(d)$ & the products and series~\eqref{eq:Rk} and the law~\eqref{eq:pk}\\
+$c_f$ & limit of $S_n/n$, defined in~\eqref{eq:cf}\\
+$B_r(G,u)$, $|B_r(G,u)|$ & ball of radius $r$, its number of vertices\\
+$(T,\rho)$, $\partial T$, $\mathcal K(T)$ & admissible tree, its boundary, admissible labellings\\
+$\Aut(T,\rho)$ & root-preserving automorphisms\\
+$\mathcal T_f$, $o$ & limiting tree and its root\\
+$\cF_n$, $\beta_i$, $J_s$ & $\sigma$-field of $G_1,\dots,G_n$; arcs from $n+1$ to $i$; endpoint of slot $s$\\
+$C_f$, $\sigma_\pm$, $\kappa_n$ & constants of Section~\ref{sec:prelim}\\
+$f^*(K)$, $(m)_b$, $C_0$ & $\max_{k\le K}f(k)$, falling factorial, constant of Lemma~\ref{lem:burst}\\
+$\tilde f$, $\tilde S_n$ & rule on the total degree and its total weight (Remark~\ref{rem:total})\\
+$\mathsf e$ & exponential time with mean $m/c_f$\\
+$Z$, $\tau_k$, $P_k$, $P_{jk}$, $g$ & birth process with rates $f(k)$, its jump times, transition probabilities, $g(v)=\E f(Z_v)$\\
+$\cX$, $\varrho$, $s$, $F_k$ & state space, its metric, weight~\eqref{eq:s}, vector field~\eqref{eq:F}\\
+$\Theta_k$ & bound for $|F_k|$\\
+$\mathsf T$, $\mathsf T_j$ & times in Lemmas~\ref{lem:apt} and~\ref{lem:limits}\\
+$\cE$ & set of entire solutions of~\eqref{eq:ode}\\
+$\gamma_n$, $t_n$, $\bar y$ & step sizes, times, interpolated process\\
+$\rho_k$, $\xi_k$, $\mathcal M_k$, $\Omega_0$ & errors, martingale differences, martingales, event of convergence\\
+$t(u)$, $u(t)$, $\varsigma$, $\tilde\varsigma$ & time change and weight along an entire solution\\
+$N$, $Y_k$, $\Lambda$, $\Delta$ & population, class sizes, total weight and missing first moment after the time change\\
+$s^*$, $s_*$ & largest and smallest weight over entire solutions\\
+$T$, $\mu_T$, $(T,k)$ & shape, arc multiplicities, pattern\\
+$\Emb_n(T,k)$, $X_n(T,k)$, $c(T,k)$ & embeddings, their number, its limit divided by $n$\\
+$k-e_u$, $k^{(v)}$, $C_j$, $d_v$ & lowered labellings, components after removing a source, out-degree of $v$\\
+$c(0,k)$, $c(i,k)$ & limiting frequency of arcs from in-degree $0$, resp.\ $i$, to in-degree $k$~\eqref{eq:arc}\\
+$\theta$, $Q_k$, $J_k$ & $c_f/m$ and the functions in Proposition~\ref{prop:arc}\\
+$\chi$, $b$, $b'$ & embedding of $T-v$, numbers of out-neighbours of $v$ and of components of $T-v$\\
+$\Bad_n(r,K)$ & vertices within distance $r$ of a vertex of in-degree larger than $K$\\
+$\nu_n$, $\nu$, $\psi$, $\mathcal N$ & tail first moments, modulus, one-step neighbourhood in Lemma~\ref{lem:tight}\\
+$\Phi_n$, $Q_K$, $\mu_r$, $\mathfrak T_r$ & ball frequencies, truncated sums, limiting ball laws, admissible trees\\
+$H_j$, $\ell$, $f_\ell$, $u_j$ & harmonic numbers, index and functions of Proposition~\ref{prop:examples}\\
+\bottomrule
+\end{longtable}
+
+\begin{thebibliography}{99}
+\bibitem{AS} D.~Aldous and J.~M.~Steele, The objective method: probabilistic combinatorial optimization and local
+weak convergence, in \emph{Probability on Discrete Structures}, Encyclopaedia Math. Sci. 110, Springer, 2004, 1--72.
+\bibitem{Aletti} G.~Aletti, A.~Collevecchio, I.~Crimaldi, M.~Deijfen, S.~Dereich, A.~Ghiglietti, R.~van der Hofstad,
+M.~Holmes, D.~Kious, V.~Kleptsyn, B.~Lodewijks, P.~M\"orters and B.~Schapira, Open problems in stochastic
+reinforcement models, in \emph{2023 MATRIX Annals}, MATRIX Book Series, Springer, 2025, 477--498,
+doi:10.1007/978-3-031-76738-8\_29 (report of the
+MATRIX--MFO Tandem Workshop \emph{Stochastic Reinforcement Processes and Graphs}, March 2023); preprint at
+\url{https://www.matrix-inst.org.au/wp_Matrix2016/wp-content/uploads/2023/Aletti.pdf}.
+\bibitem{BDO} S.~Banerjee, P.~Deka and M.~Olvera-Cravioto, Local weak limits for collapsed branching processes with
+random out-degrees, \emph{Stochastic Process. Appl.} \textbf{182} (2025), Paper No.~104566; \arxiv{2302.00562}.
+\bibitem{BA} A.-L.~Barab\'asi and R.~Albert, Emergence of scaling in random networks, \emph{Science} \textbf{286}
+(1999), 509--512.
+\bibitem{BS} I.~Benjamini and O.~Schramm, Recurrence of distributional limits of finite planar graphs,
+\emph{Electron. J. Probab.} \textbf{6} (2001), no.~23.
+\bibitem{BBCS} N.~Berger, C.~Borgs, J.~T.~Chayes and A.~Saberi, Asymptotic behavior and distributional limits of
+preferential attachment graphs, \emph{Ann. Probab.} \textbf{42} (2014), 1--40; \arxiv{1401.2792}.
+\bibitem{BRST} B.~Bollob\'as, O.~Riordan, J.~Spencer and G.~Tusn\'ady, The degree sequence of a scale-free random
+graph process, \emph{Random Structures Algorithms} \textbf{18} (2001), 279--290.
+\bibitem{CSV} J.~Choi, S.~Sethuraman and S.~C.~Venkataramani, A scaling limit for the degree distribution in
+sublinear preferential attachment schemes, \emph{Random Structures Algorithms} \textbf{48} (2016), 703--731;
+\arxiv{1402.4088}.
+\bibitem{DM1} S.~Dereich and P.~M\"orters, Random networks with sublinear preferential attachment: degree
+evolutions, \emph{Electron. J. Probab.} \textbf{14} (2009), 1222--1267.
+\bibitem{DM2} S.~Dereich and P.~M\"orters, Random networks with sublinear preferential attachment: the giant
+component, \emph{Ann. Probab.} \textbf{41} (2013), 329--384.
+\bibitem{GHHR} A.~Garavaglia, R.~S.~Hazra, R.~van der Hofstad and R.~Ray, Universality of the local limit of
+preferential attachment models, \arxiv{2212.05551}.
+\bibitem{GvdH} A.~Garavaglia and R.~van der Hofstad, From trees to graphs: collapsing continuous-time branching
+processes, \emph{J. Appl. Probab.} \textbf{55} (2018), 900--919.
+\bibitem{GvdHL} A.~Garavaglia, R.~van der Hofstad and N.~Litvak, Local weak convergence for PageRank, \emph{Ann.
+Appl. Probab.} \textbf{30} (2020), 40--79.
+\bibitem{vdH2} R.~van der Hofstad, \emph{Random Graphs and Complex Networks}, Vol.~2, Cambridge University Press,
+2024.
+\bibitem{KR} P.~L.~Krapivsky and S.~Redner, Organization of growing random networks, \emph{Phys. Rev. E}
+\textbf{63} (2001), 066123.
+\bibitem{KRL} P.~L.~Krapivsky, S.~Redner and F.~Leyvraz, Connectivity of growing random networks, \emph{Phys. Rev.
+Lett.} \textbf{85} (2000), 4629--4632.
+\bibitem{Lo} T.~Y.~Y.~Lo, Local weak limit of preferential attachment random trees with additive fitness,
+\emph{Adv. Appl. Probab.} \textbf{56} (2024), 785--824.
+\bibitem{RTV} A.~Rudas, B.~T\'oth and B.~Valk\'o, Random trees and general branching processes, \emph{Random
+Structures Algorithms} \textbf{31} (2007), 186--202.
+\bibitem{Sh} Y.~Shmalo, \emph{The local limit of sublinear preferential attachment graphs with fixed out-degree},
+Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24298547}; code at
+\url{https://github.com/yspennstate/sublinear-attachment-local-limit}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}
