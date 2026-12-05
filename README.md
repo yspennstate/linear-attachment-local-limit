@@ -1,6 +1,6 @@
 # The local limit of preferential attachment graphs with fixed out-degree and an asymptotically linear attachment function
 
-Yitzchak Shmalo, December 2026.
+Yitzchak Shmalo, December 2026. Zenodo: https://doi.org/10.5281/zenodo.24860197
 
 Every new vertex sends m >= 1 edges to older vertices. Each endpoint is chosen with probability proportional to
 f(in-degree), where f > 0 and f(k)/k -> a in [0, infinity). In-degrees are either updated after every edge or frozen
