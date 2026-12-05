@@ -143,7 +143,10 @@ converges almost surely to the root $c_f$ of the equation $M(c_f)=m$ below, that
 $\ell^1$ to the law $p(c_f)$ in~\eqref{eq:pk} below, and that $G_n$ converges locally in probability to an infinite
 random tree whose ball probabilities are explicit integrals over the ages of its vertices~\cite[Theorem~1]{Sh}. It
 states that attachment functions with $f(k)/k\to a\in(0,\infty)$, affine or not, functions with unbounded
-increments, functions with $\inf f=0$, and convention (F) are not covered.
+increments, functions with $\inf f=0$, and convention (F) are not covered. For superlinear attachment, where a
+vertex of in-degree $j$ and fitness $w$ is chosen with probability proportional to $(j+m)^p+w$ or $w(j+m)^p$ with
+$p>1$ and independent fitnesses, almost surely exactly one vertex has infinite in-degree when $\mathbb E W^{1/p}<\infty$
+in the additive case and when $\mathbb E W^{1/(p-1)}<\infty$ in the multiplicative case~\cite{ShSup}.
 
 \subsection{The results}\label{sec:results}
 
@@ -1252,7 +1255,8 @@ radius $r$ is not a tree, for instance because it contains a multiple arc, tends
 determined by its underlying simple graph and the orientations of its edges. Second, each arc of $G_n$ points from
 the endpoint with the larger mark to the one with the smaller mark, and adjacent nodes of the P\'olya point tree
 have almost surely distinct ages: the ages of the younger children of a node are the points of a Poisson process
-with a density, conditionally on the age and strength of the node, and the age of each of its older children is its own age times an independent power of a uniform
+with a density, conditionally on the age of the node and its Gamma-distributed
+strength~\cite[Section~1.4]{GHHR}, and the age of each of its older children is its own age times an independent power of a uniform
 variable. Hence, for every finite rooted directed
 tree $(T,\rho)$, the set of marked balls isomorphic to the underlying tree of $(T,\rho)$ whose edges, each oriented
 from the larger to the smaller mark, give $(T,\rho)$ is a continuity set of the limiting marked law, and the
@@ -1366,11 +1370,14 @@ These entities are included in the funding declaration above.
 A Codex agent (OpenAI) proposed Theorems~\ref{thm:degrees} and~\ref{thm:local},
 Proposition~\ref{prop:examples} and their proofs, stated the reduction of total-degree rules in
 Remark~\ref{rem:total}, and noted the sublinear and eventually affine cases of Corollary~\ref{cor:suff}. Claude
-agents (Anthropic) checked the argument independently and found numerically the age formula~\eqref{eq:arcint}
+agents (Anthropic) checked the argument independently and computed numerically the age formula~\eqref{eq:arcint}
 for the one-arc pattern; wrote the proofs out in full, including the argument of Proposition~\ref{prop:entire}
 and the proof of Remark~\ref{rem:total}; stated and proved Corollary~\ref{cor:suff}; proved Proposition~\ref{prop:arc}; made the
 comparison with the P\'olya point tree in Remark~\ref{rem:affine}; wrote and ran the simulations; and wrote the
-paper. The author chose the line of problems and directed the work,
+paper. The problem was posed by Deijfen and van der Hofstad~\cite[Open Problem~24]{Aletti}, and the results rest on
+the work of Rudas, T\'oth and Valk\'o~\cite{RTV} on the tree case and of Berger, Borgs, Chayes and
+Saberi~\cite{BBCS} and Garavaglia, Hazra, van der Hofstad and Ray~\cite{GHHR} on the affine case;
+Section~\ref{sec:known} describes these results. The author chose the line of problems and directed the work,
 and is responsible for every mathematical claim in the paper, for any remaining error, and for decisions concerning
 its dissemination.
 
@@ -1462,6 +1469,8 @@ Structures Algorithms} \textbf{31} (2007), 186--202.
 \bibitem{Sh} Y.~Shmalo, \emph{The local limit of sublinear preferential attachment graphs with fixed out-degree},
 Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24298547}; code at
 \url{https://github.com/yspennstate/sublinear-attachment-local-limit}.
+\bibitem{ShSup} Y.~Shmalo, \emph{Infinite-degree vertices in superlinear preferential attachment with several
+parents}, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24440324}.
 \bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
 \url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
 \bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
