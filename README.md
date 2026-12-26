@@ -25,7 +25,7 @@ models".
 
 ## Files
 
-- `main.tex`, `main.pdf`: the paper (amsart).
+- `main.tex`, [`main.pdf`](main.pdf): the paper (amsart).
 - `code/simulate.py`: simulates the process for f(k) = k + sqrt(k+1), m = 2. It compares S_n/n, the degree counts
   N_k/n, the truncated first moments and the frequencies of the one-arc patterns with their limits. Usage:
   `python simulate.py [n] [seed] [--frozen] [--out FILE]`. Defaults: n = 10^6, seed = 1, in-degrees updated after
